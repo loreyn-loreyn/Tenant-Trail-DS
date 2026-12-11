@@ -31,7 +31,15 @@ The Explorer notebook compares categories, months and boroughs and recalculates 
 
 The New York City Department of Housing Preservation and Development (HPD) recorded **856,280 maintenance problem records** received in 2025. A complaint can include several problems. The API queries return aggregate counts by month, borough, category and duplicate flag. The collection script checks both grouped breakdowns against an independent monthly total and checks that their major-category counts agree. [Dataset](https://data.cityofnewyork.us/d/ygpa-z7cr) · [API endpoint](https://data.cityofnewyork.us/resource/ygpa-z7cr.json) · [Saved queries and counts](ds/data/hpd_2025.json)
 
-The snapshot was retrieved on 11 December 2026. Each API row holds an aggregate count in `problem_rows`. For example, the January row for Bronx appliance problems with duplicate flag `N` represents 905 problem records. The separate January total is 117,276 across all boroughs, categories and flags. The saved query can be reused by changing its received-date range. [January count query](https://data.cityofnewyork.us/resource/ygpa-z7cr.json?%24where=received_date+between+%272025-01-01T00%3A00%3A00.000%27+and+%272025-01-31T23%3A59%3A59.999%27&%24limit=5000&%24select=count%28%2A%29+as+problem_rows)
+The snapshot, retrieved on 11 December 2026, contains three views of the same 856,280 problem records.
+
+| Snapshot view | Grouping | Rows |
+| --- | --- | ---: |
+| `total` | Received month | 12 |
+| `month_borough_category` | Month, borough, major category and duplicate flag | 1,024 |
+| `major_minor_category` | Month, major category and minor category | 715 |
+
+Each view independently totals 856,280 when its `problem_rows` values are summed. Adding totals across views would count the same records three times. For example, the January row for Bronx appliance problems with duplicate flag `N` represents 905 records within the January total of 117,276. The saved query can be reused by changing its received-date range. [January count query](https://data.cityofnewyork.us/resource/ygpa-z7cr.json?%24where=received_date+between+%272025-01-01T00%3A00%3A00.000%27+and+%272025-01-31T23%3A59%3A59.999%27&%24limit=5000&%24select=count%28%2A%29+as+problem_rows)
 
 ### Findings
 
