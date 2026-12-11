@@ -2,11 +2,11 @@
 
 Tenant Trail gives tenants and landlords a shared record of a maintenance issue. This analysis asks what a repair dashboard should count, how the maintenance mix changes over time, and how repeat reports affect the picture. The analysis lives in the ds directory alongside the original application. [Partner application](https://github.com/chapsuy/Tenant-Trail/tree/main)
 
-[Data Science Explorer notebook](ds/Data%20Science%20Explorer.ipynb) ? [Charts and metrics](ds/results/) ? [Presentation](presentation.mp4)
+[Data Science Explorer notebook](ds/Data%20Science%20Explorer.ipynb) · [Charts and metrics](ds/results/) · [Presentation](presentation.mp4)
 
 ## Dataset and method
 
-The NYC Department of Housing Preservation and Development (HPD) publishes maintenance complaints through a reusable JSON API. One complaint can contain multiple problems. Our counting unit is a **problem record**. The 2025 snapshot contains 856,280 problem records in twelve months. The queries retrieve aggregate counts without addresses or apartment numbers. [Dataset](https://data.cityofnewyork.us/d/ygpa-z7cr) ? [API endpoint](https://data.cityofnewyork.us/resource/ygpa-z7cr.json) ? [Snapshot and exact queries](ds/data/hpd_2025.json)
+The NYC Department of Housing Preservation and Development (HPD) publishes maintenance complaints through a reusable JSON API. One complaint can contain multiple problems. Our counting unit is a **problem record**. The 2025 snapshot contains 856,280 problem records in twelve months. The queries retrieve aggregate counts without addresses or apartment numbers. [Dataset](https://data.cityofnewyork.us/d/ygpa-z7cr) · [API endpoint](https://data.cityofnewyork.us/resource/ygpa-z7cr.json) · [Snapshot and exact queries](ds/data/hpd_2025.json)
 
 For each month, the collection script retrieves an independent total, a breakdown by borough, major category and duplicate flag, and a major/minor category breakdown. The analysis normalizes labels, reconciles the breakdowns to the totals and calculates within-borough shares. The notebook traces each question from the underlying counts to its interpretation.
 
