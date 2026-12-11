@@ -23,13 +23,13 @@ Tenant Trail helps tenants report maintenance issues and landlords track repairs
 
 ## Key Features
 
-The Explorer notebook compares categories, months and boroughs and recalculates category shares after excluding duplicate-flagged records. For Tenant Trail, the distinction matters when defining a dashboard metric because several submissions can concern the same repair.
+The Explorer notebook compares categories, months and boroughs and recalculates category shares after excluding duplicate-flagged records. The saved snapshot and request URLs let readers reproduce the calculations or reuse the queries.
 
 ## Housing Maintenance Analysis
 
 ### Data source and counting method
 
-The New York City Department of Housing Preservation and Development (HPD) recorded **856,280 maintenance problem records** received in 2025. A complaint can include several problems. The API queries return aggregate counts by month, borough, category and duplicate flag. The collection script checks both grouped breakdowns against an independent monthly total and checks that their major-category counts agree. [Dataset](https://data.cityofnewyork.us/d/ygpa-z7cr) · [API endpoint](https://data.cityofnewyork.us/resource/ygpa-z7cr.json) · [Saved queries and counts](ds/data/hpd_2025.json)
+The New York City Department of Housing Preservation and Development (HPD) recorded **856,280 maintenance problem records** received in 2025. A complaint can include several problems. The API queries return aggregate counts by month, borough, category and duplicate flag. The collection script makes three requests per month and checks that both grouped breakdowns sum to the separately queried monthly total. It then reconciles the two views by month and major category. [Dataset](https://data.cityofnewyork.us/d/ygpa-z7cr) · [API endpoint](https://data.cityofnewyork.us/resource/ygpa-z7cr.json) · [Saved queries and counts](ds/data/hpd_2025.json)
 
 The snapshot, retrieved on 11 December 2026, contains three views of the same 856,280 problem records.
 
@@ -51,17 +51,23 @@ Each view independently totals 856,280 when its `problem_rows` values are summed
 
 ![Monthly problem counts and heat or hot water counts](ds/results/monthly_trends.png)
 
-**Borough differences.** Manhattan had the largest Heat/Hot Water share (39.8%). Staten Island had the smallest (23.9%). The Bronx recorded the greatest overall volume (298,429). Each share uses the borough's own total.
+**Borough differences.** Manhattan had the largest Heat/Hot Water share (39.8%). Staten Island had the smallest (23.9%). The Bronx recorded the greatest overall volume (298,429). Each share divides the borough's Heat/Hot Water records by all problem records in that borough. The Bronx leads in overall volume, while Manhattan leads in the share of records attributed to this category.
 
 ![Heat or hot water share within each borough](ds/results/borough_mix.png)
 
-**Repeat reports.** HPD marked 149,433 records as duplicates (17.5%). Of the 318,652 Heat/Hot Water records, 142,804 carried the flag. After exclusion, Heat/Hot Water still ranked first with 175,848 of 706,847 retained problem records (24.9%).
+**Repeat reports.** HPD marked 149,433 records as duplicates (17.5%). Of the 318,652 Heat/Hot Water records, 142,804 carried the flag. Heat/Hot Water accounted for 95.6% of all flagged records. After exclusion, it still ranked first with 175,848 of 706,847 retained problem records (24.9%). The top three categories kept the same ranking, while the leading category's share fell by 12.3 percentage points.
 
 ![Retained and duplicate-flagged records across categories](ds/results/duplicate_flags.png)
 
+### How the findings inform Tenant Trail
+
+The findings suggest two separate dashboard measures for Tenant Trail. A count of submitted reports shows how much intake the team handles. A count of linked repair issues would show how many cases those reports concern, if the app records and validates those links. The HPD flag comes from the source dataset. Tenant Trail would need its own criteria for linking reports about the same repair.
+
+The public category breakdown can also guide a review of the app's categories. Splitting a broad HPD label such as Unsanitary Condition into pest and sanitation examples would give the team more specific cases to check against Tenant Trail's reporting categories. [Explorer notebook](ds/Data%20Science%20Explorer.ipynb)
+
 ## Workflow and Architecture
 
-The collection script saves aggregate API responses as JSON. The analysis script calculates the metrics from that snapshot. The chart renderer reads the metrics, and the notebook embeds the four resulting figures. [Collection script](ds/fetch_data.py) · [Computed metrics](ds/results/summary.json)
+The collection script saves aggregate API responses as JSON. The analysis script normalizes label formatting, converts counts to integers, and groups records with missing labels or unrecognized flags under `Unknown` where applicable. The duplicate sensitivity analysis subtracts only records with a positive HPD duplicate flag. The chart renderer reads the metrics, and the notebook embeds the four resulting figures. [Collection script](ds/fetch_data.py) · [Computed metrics](ds/results/summary.json)
 
 ## Technology Stack
 
