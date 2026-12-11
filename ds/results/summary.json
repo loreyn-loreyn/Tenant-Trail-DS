@@ -1,0 +1,304 @@
+{
+  "total": 856280,
+  "category_counts": {
+    "HEAT/HOT WATER": 318652,
+    "UNSANITARY CONDITION": 134642,
+    "PLUMBING": 81236,
+    "PAINT/PLASTER": 70320,
+    "DOOR/WINDOW": 55272,
+    "WATER LEAK": 41619,
+    "GENERAL": 37636,
+    "ELECTRIC": 34406,
+    "FLOORING/STAIRS": 31312,
+    "APPLIANCE": 25030,
+    "SAFETY": 20051,
+    "LINE OF TRAVEL": 2503,
+    "OUTSIDE BUILDING": 1829,
+    "ELEVATOR": 1772
+  },
+  "top_category": "HEAT/HOT WATER",
+  "top_category_share": 0.37213528285140374,
+  "top_three_share": 0.6242467417199982,
+  "month_counts": {
+    "2025-01": 117276,
+    "2025-02": 80339,
+    "2025-03": 70095,
+    "2025-04": 58817,
+    "2025-05": 48985,
+    "2025-06": 46989,
+    "2025-07": 52231,
+    "2025-08": 46964,
+    "2025-09": 48773,
+    "2025-10": 81378,
+    "2025-11": 92527,
+    "2025-12": 111906
+  },
+  "leader_by_month": {
+    "2025-01": 67456,
+    "2025-02": 40933,
+    "2025-03": 26528,
+    "2025-04": 17011,
+    "2025-05": 7583,
+    "2025-06": 4592,
+    "2025-07": 3418,
+    "2025-08": 3269,
+    "2025-09": 3646,
+    "2025-10": 32005,
+    "2025-11": 48098,
+    "2025-12": 64113
+  },
+  "peak_month": "2025-01",
+  "peak_to_low_ratio": 2.4971467507026657,
+  "lowest_month": "2025-08",
+  "leader_share_in_peak": 0.5751901497322556,
+  "borough_counts": {
+    "Bronx": 298429,
+    "Brooklyn": 242904,
+    "Manhattan": 194018,
+    "Queens": 107497,
+    "Staten Island": 13432
+  },
+  "leader_share_by_borough": {
+    "Bronx": 0.3804489510067721,
+    "Brooklyn": 0.34137766360372823,
+    "Manhattan": 0.39820532115576907,
+    "Queens": 0.38813176181660886,
+    "Staten Island": 0.23905598570577724
+  },
+  "duplicate_flags": {
+    "No": 706847,
+    "Yes": 149433
+  },
+  "flagged_by_category": {
+    "ELECTRIC": 434,
+    "GENERAL": 2401,
+    "HEAT/HOT WATER": 142804,
+    "PLUMBING": 3794
+  },
+  "rank_without_flagged": {
+    "HEAT/HOT WATER": 175848,
+    "UNSANITARY CONDITION": 134642,
+    "PLUMBING": 77442,
+    "PAINT/PLASTER": 70320,
+    "DOOR/WINDOW": 55272,
+    "WATER LEAK": 41619,
+    "GENERAL": 35235,
+    "ELECTRIC": 33972,
+    "FLOORING/STAIRS": 31312,
+    "APPLIANCE": 25030,
+    "SAFETY": 20051,
+    "LINE OF TRAVEL": 2503,
+    "OUTSIDE BUILDING": 1829,
+    "ELEVATOR": 1772
+  },
+  "top_minor_by_major": {
+    "APPLIANCE": [
+      {
+        "label": "ELECTRIC/GAS RANGE",
+        "count": 15181
+      },
+      {
+        "label": "REFRIGERATOR",
+        "count": 9825
+      },
+      {
+        "label": "MICROWAVE",
+        "count": 24
+      }
+    ],
+    "DOOR/WINDOW": [
+      {
+        "label": "DOOR",
+        "count": 30663
+      },
+      {
+        "label": "WINDOW FRAME",
+        "count": 17477
+      },
+      {
+        "label": "DOOR FRAME",
+        "count": 3884
+      },
+      {
+        "label": "WINDOW PANE",
+        "count": 3109
+      }
+    ],
+    "ELECTRIC": [
+      {
+        "label": "OUTLET/SWITCH",
+        "count": 8998
+      },
+      {
+        "label": "POWER OUTAGE",
+        "count": 8409
+      },
+      {
+        "label": "NO LIGHTING",
+        "count": 7582
+      },
+      {
+        "label": "LIGHTING",
+        "count": 5571
+      }
+    ],
+    "ELEVATOR": [
+      {
+        "label": "MAINTENANCE",
+        "count": 1772
+      }
+    ],
+    "FLOORING/STAIRS": [
+      {
+        "label": "FLOOR",
+        "count": 30043
+      },
+      {
+        "label": "STAIRS",
+        "count": 1269
+      }
+    ],
+    "GENERAL": [
+      {
+        "label": "CABINET",
+        "count": 10968
+      },
+      {
+        "label": "BELL/BUZZER/INTERCOM",
+        "count": 10626
+      },
+      {
+        "label": "COOKING GAS",
+        "count": 5708
+      },
+      {
+        "label": "VENTILATION SYSTEM",
+        "count": 4073
+      }
+    ],
+    "HEAT/HOT WATER": [
+      {
+        "label": "ENTIRE BUILDING",
+        "count": 209791
+      },
+      {
+        "label": "APARTMENT ONLY",
+        "count": 108861
+      }
+    ],
+    "LINE OF TRAVEL": [
+      {
+        "label": "LINE OF TRAVEL",
+        "count": 2503
+      }
+    ],
+    "OUTSIDE BUILDING": [
+      {
+        "label": "ROOF DOOR/HATCH",
+        "count": 678
+      },
+      {
+        "label": "ROOFING",
+        "count": 505
+      },
+      {
+        "label": "PAVEMENT",
+        "count": 270
+      },
+      {
+        "label": "GUTTER/LEADER",
+        "count": 147
+      }
+    ],
+    "PAINT/PLASTER": [
+      {
+        "label": "WALL",
+        "count": 35375
+      },
+      {
+        "label": "CEILING",
+        "count": 30390
+      },
+      {
+        "label": "WINDOW/FRAME",
+        "count": 1424
+      },
+      {
+        "label": "RADIATOR",
+        "count": 1225
+      }
+    ],
+    "PLUMBING": [
+      {
+        "label": "WATER SUPPLY",
+        "count": 24817
+      },
+      {
+        "label": "BASIN/SINK",
+        "count": 20555
+      },
+      {
+        "label": "BATHTUB/SHOWER",
+        "count": 16376
+      },
+      {
+        "label": "TOILET",
+        "count": 10798
+      }
+    ],
+    "SAFETY": [
+      {
+        "label": "SMOKE DETECTOR",
+        "count": 6687
+      },
+      {
+        "label": "CARBON MONOXIDE DETECTOR",
+        "count": 5428
+      },
+      {
+        "label": "FIRE ESCAPE",
+        "count": 3886
+      },
+      {
+        "label": "WINDOW GUARD BROKEN/MISSING",
+        "count": 3486
+      }
+    ],
+    "UNSANITARY CONDITION": [
+      {
+        "label": "PESTS",
+        "count": 72598
+      },
+      {
+        "label": "MOLD",
+        "count": 38477
+      },
+      {
+        "label": "GARBAGE/RECYCLING STORAGE",
+        "count": 20061
+      },
+      {
+        "label": "SEWAGE",
+        "count": 3506
+      }
+    ],
+    "WATER LEAK": [
+      {
+        "label": "HEAVY FLOW",
+        "count": 17557
+      },
+      {
+        "label": "SLOW LEAK",
+        "count": 17529
+      },
+      {
+        "label": "DAMP SPOT",
+        "count": 6533
+      }
+    ]
+  },
+  "unknown_category_rows": 0,
+  "unknown_borough_rows": 0,
+  "aggregate_groups": 1024,
+  "retrieved_at_utc": "2026-12-11T03:55:22+00:00"
+}
