@@ -12,12 +12,30 @@
 8. [Project Scope and Limitations](#project-scope-and-limitations)
 9. [Future Enhancements](#future-enhancements)
 10. [Developers and Acknowledgements](#developers-and-acknowledgements)
-11. [License](#license)
-12. [References](#references)
+11. [References](#references)
 
 ## Project Overview
 
-Tenant Trail helps tenants report maintenance issues and landlords track repairs. This study uses public housing maintenance data to examine which problems were reported, how reporting volume varied, and how duplicate flags affected category shares.
+### The original application
+
+Tenant Trail is a Flutter application for documenting maintenance issues in rental properties. Its role-based workflow gives tenants and landlords a shared repair record. The original application supports a local demo backend and a Supabase cloud configuration. [Original Tenant Trail repository](https://github.com/chapsuy/Tenant-Trail/tree/main)
+
+1. A landlord sets up a rental unit and can invite a tenant to join it.
+2. A tenant or landlord creates a maintenance report for a unit, chooses a category and urgency, and can attach photos.
+3. The landlord can propose a repair visit and update the issue's status. The tenant can follow the timeline and respond to scheduling proposals.
+4. Issue Details keeps the status, schedule, notes, and photo evidence together.
+
+The primary users are **tenants** who need to report problems and follow progress and **landlords** who review requests and coordinate repairs.
+
+### What the Data Science project adds
+
+This project uses public New York City housing maintenance records to study how problem counts vary by category, month, and borough. It also measures how the agency's duplicate flag changes the category mix. The analysis lives in `ds/` and runs independently of the Flutter application.
+
+| Original repository | Data Science project contribution |
+| --- | --- |
+| The app records and displays maintenance issues for its tenants and landlords. | A separate Python workflow collects aggregate counts from the NYC Open Data API and saves a reproducible snapshot. |
+| The app has its own categories for routing maintenance reports. | The Explorer notebook compares HPD's major and minor categories to identify distinctions worth reviewing for Tenant Trail, such as pests and garbage storage. |
+| The timeline tracks issues and progress for each account. | Charts show citywide reporting volume, borough category shares, and the effect of excluding HPD-flagged duplicates. These findings inform proposed reporting measures for Tenant Trail. |
 
 [Explorer notebook](ds/Data%20Science%20Explorer.ipynb) · [Charts and metrics](ds/results/) · [Presentation](presentation.mp4)
 
@@ -29,7 +47,9 @@ The Explorer notebook compares categories, months and boroughs and recalculates 
 
 ### Data source and counting method
 
-The New York City Department of Housing Preservation and Development (HPD) recorded **856,280 maintenance problem records** received in 2025. A complaint can include several problems. The API queries return aggregate counts by month, borough, category and duplicate flag. The collection script makes three requests per month and checks that both grouped breakdowns sum to the separately queried monthly total. It then reconciles the two views by month and major category. [Dataset](https://data.cityofnewyork.us/d/ygpa-z7cr) · [API endpoint](https://data.cityofnewyork.us/resource/ygpa-z7cr.json) · [Saved queries and counts](ds/data/hpd_2025.json)
+The New York City Department of Housing Preservation and Development (HPD) recorded **856,280 maintenance problem records** received in 2025. HPD associates each complaint with one or more maintenance problems.
+
+The API queries return aggregate counts by month, borough, category and duplicate flag. The collection script makes three requests per month and checks that both grouped breakdowns sum to the separately queried monthly total. It then reconciles the two views by month and major category. [HPD data documentation](https://www.nyc.gov/site/hpd/about/open-data.page) · [Dataset](https://data.cityofnewyork.us/d/ygpa-z7cr) · [API endpoint](https://data.cityofnewyork.us/resource/ygpa-z7cr.json) · [Saved queries and counts](ds/data/hpd_2025.json)
 
 The snapshot, retrieved on 11 December 2026, contains three views of the same 856,280 problem records.
 
@@ -67,7 +87,23 @@ The public category breakdown can also guide a review of the app's categories. S
 
 ## Workflow and Architecture
 
-The collection script saves aggregate API responses as JSON. The analysis script normalizes label formatting, converts counts to integers, and groups records with missing labels or unrecognized flags under `Unknown` where applicable. The duplicate sensitivity analysis subtracts only records with a positive HPD duplicate flag. The chart renderer reads the metrics, and the notebook embeds the four resulting figures. [Collection script](ds/fetch_data.py) · [Computed metrics](ds/results/summary.json)
+The collection script reconciles the API responses before saving the snapshot. The analysis then validates the saved counts, normalizes labels, and computes distributions and duplicate-adjusted shares. The notebook executes the analysis against the saved snapshot and embeds the same PNG files shown below the findings in this README. [Collection script](ds/fetch_data.py) · [Analysis script](ds/analysis.py) · [Computed metrics](ds/results/summary.json)
+
+```mermaid
+flowchart TD
+    source["NYC Open Data HPD API"] --> fetch["Collect three aggregate views per month"]
+    fetch --> validate["Reconcile monthly totals and major-category counts"]
+    validate --> snapshot["Save JSON snapshot with counts and query URLs"]
+    snapshot --> analyze["Calculate category, month, borough, and duplicate metrics"]
+    analyze --> summary["Save metrics as summary.json"]
+    summary --> chart["Render four PNG charts with QuickChart"]
+    snapshot --> notebook["Execute the Data Science Explorer notebook"]
+    chart --> notebook
+    chart --> readme["Display the same charts in the README"]
+    notebook --> findings["Interpret findings for Tenant Trail"]
+```
+
+The workflow uses Socrata query filters and grouping to collect counts. The saved data supports notebook reproduction with the existing charts. A fresh API pull and chart render require internet access. [Socrata query documentation](https://dev.socrata.com/docs/queries/) · [QuickChart documentation](https://quickchart.io/documentation/)
 
 ## Technology Stack
 
@@ -98,7 +134,12 @@ To refresh the results, run `python fetch_data.py`, then `python analysis.py`, `
 
 ## Project Scope and Limitations
 
-The snapshot describes problems reported to HPD in New York City during one calendar year. A problem count does not measure completed repairs or local Tenant Trail demand. The analysis runs separately from the application.
+The analysis covers problem records received by NYC HPD from January through December 2025. It describes report volume, category composition, and the effect of excluding the source's duplicate flags. Its implications for Tenant Trail concern reporting design.
+
+- **Reporting coverage.** The counts reflect problems reported to HPD. Boxer et al. (2025) studied underreporting of inadequate heat and hot water in NYC 311 data. Differences in residents' likelihood of reporting can affect the relationship between complaint volume and underlying housing conditions. [Boxer et al. (2025)](https://cs.nyu.edu/~neill/papers/AOAS2003.pdf)
+- **Counting unit.** A complaint can contain multiple problems, and a recorded problem can be closed after an attempted inspection. The aggregate data supports comparisons of reported problems. Counts of unique households, verified violations, or completed repairs would require other fields or data sources. HPD's *Mayor's Management Report* separately tracks all reported problems and unique problems requiring a response, using fiscal-year reporting periods. [HPD data documentation](https://www.nyc.gov/site/hpd/about/open-data.page) · [Mayor's Management Report, FY 2026](https://www.nyc.gov/assets/operations/downloads/pdf/mmr2026/hpd.pdf)
+- **Comparisons.** Borough shares use all reported problems in each borough as their denominator. A rate per renter or rental unit would require a population or housing denominator. One calendar year shows the observed monthly pattern. Evidence of recurring seasonality or its causes would require more years and additional variables.
+- **Transfer to Tenant Trail.** The API snapshot uses NYC categories and HPD's duplicate definition. Applying findings to Tenant Trail would require local records, a category mapping, and a way to confirm when multiple submissions concern the same repair.
 
 ## Future Enhancements
 
@@ -108,13 +149,10 @@ Compare multiple years to test whether the January peak recurs. If comparable lo
 
 The Tenant Trail team developed the partner application. The DS project team prepared the API workflow, notebook and charts. NYC HPD publishes the underlying maintenance data through NYC Open Data. [Tenant Trail](https://github.com/chapsuy/Tenant-Trail/tree/main) · [Repository contributors](https://github.com/loreyn-loreyn/Tenant-Trail-DS/graphs/contributors)
 
-## License
-
-This repository does not specify a project-wide software license.
-
 ## References
 
-- NYC HPD. [Complaints file and open data documentation](https://www.nyc.gov/site/hpd/about/open-data.page).
-- City of New York. [HPD Mayor's Management Report](https://www.nyc.gov/assets/operations/downloads/pdf/mmr2026/hpd.pdf).
-- Tyler Technologies. [Socrata query reference](https://dev.socrata.com/docs/queries/).
-- QuickChart. [Chart rendering documentation](https://quickchart.io/documentation/).
+- New York City Department of Housing Preservation and Development. [Housing Maintenance Code Complaints and Problems dataset](https://data.cityofnewyork.us/d/ygpa-z7cr) · [Complaints file and open data documentation](https://www.nyc.gov/site/hpd/about/open-data.page)
+- City of New York. (2026). *Mayor's Management Report*, Housing Preservation and Development. [Agency report](https://www.nyc.gov/assets/operations/downloads/pdf/mmr2026/hpd.pdf)
+- Boxer, K. S., Hong, B., Kontokosta, C. E., and Neill, D. B. (2025). *Estimating Reporting Bias in 311 Complaint Data*. The Annals of Applied Statistics, 19(2), 1691–1713. [Paper](https://cs.nyu.edu/~neill/papers/AOAS2003.pdf)
+- Tyler Technologies. [Socrata query reference](https://dev.socrata.com/docs/queries/)
+- QuickChart. [Chart rendering documentation](https://quickchart.io/documentation/)
