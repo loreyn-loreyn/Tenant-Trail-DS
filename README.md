@@ -23,7 +23,7 @@
 | | |
 |---|---|
 | **Course** | Data Science |
-| **Partner project** | [Tenant Trail](https://github.com/chapsuy/Tenant-Trail/tree/main) (Flutter + Supabase) |
+| **Partner project** | [Tenant Trail](https://github.com/chapsuy/Tenant-Trail/tree/9a705fc0a0f90c5a72cfee73d2c80b2096d63a35) (Flutter and Supabase, `staging` at `9a705fc0`) |
 | **Notebook** | [`ds/Data Science Explorer.ipynb`](ds/Data%20Science%20Explorer.ipynb) |
 | **Video presentation** | [Presentation](presentation.mp4) |
 | **Data snapshot** | HPD problems received 1 Jan – 31 Dec 2025, retrieved 11 Dec 2026 |
@@ -68,18 +68,27 @@ HPD recorded **856,280 maintenance problem records** received in 2025. We pulled
 
 ## 2. Background: the Tenant Trail app
 
-Tenant Trail is a Flutter application for documenting maintenance issues in rental properties. Its role-based workflow gives tenants and landlords one shared repair record. It runs against an in-memory demo backend or a Supabase cloud backend. App setup is documented in [`tenant_trail/README.md`](tenant_trail/README.md).
+Tenant Trail is a Flutter application for documenting maintenance issues in rental properties. Its role-based workflow gives tenants and landlords one shared repair record. It runs against an in-memory demo backend or a Supabase cloud backend. The bundled app matches the partner’s `staging` branch at the pinned commit. See [Run the Tenant Trail app](#94-run-the-tenant-trail-app) for the demo setup.
 
-1. A **landlord** sets up a rental unit and invites a tenant with a six-digit code.
+1. A **landlord** uses the Add New Unit screen to register a rental unit and invites a tenant with a six-digit code.
 2. A **tenant or landlord** logs a maintenance report for a unit, chooses a category and an urgency, and can attach photos.
 3. The landlord proposes a repair visit and updates the status (Reported → Acknowledged → Scheduled → In Progress → Resolved, or Declined). The tenant follows the timeline and confirms or asks to reschedule.
 4. **Issue Details** keeps the status trail, schedule, notes and photo evidence together, and can export the record as a PDF.
+
+The app includes email sign-in and a Google sign-in flow. In cloud mode, password recovery uses the `tenanttrail://reset-password` deep link. Users can read the Terms of Service and Privacy Policy and pick a profile photo from their tenant or landlord profile. [Authentication](tenant_trail/lib/features/auth/auth_screen.dart) · [Password recovery](tenant_trail/lib/backend/repositories/auth_repository.dart) · [Tenant profile](tenant_trail/lib/features/profile/tenant/tenant_profile_screen.dart)
 
 The app's report form offers seven categories: Plumbing, Electrical, Structural Damage, Appliances, Water Leakage, Pest Control, and Cleaning and Sanitation ([`issue_form_fields.dart`](tenant_trail/lib/features/log_issue/widgets/issue_form_fields.dart)).
 
 **Primary users:** tenants who need to report problems and follow progress, and landlords who review requests and coordinate repairs.
 
 ### What this project adds
+
+**Key features**
+
+- A frozen snapshot with the exact API request URLs for each month.
+- Three reconciled views per month: an independent total and two category breakdowns.
+- Analysis of category mix, monthly volume, borough differences and the effect of excluding flagged duplicates.
+- Four charts and an executed Explorer notebook that can be rebuilt offline using the saved snapshot and PNGs.
 
 | Tenant Trail today | What the Data Science project contributes |
 |---|---|
@@ -213,7 +222,7 @@ All figures are for NYC HPD problem records received in 2025. Every number below
 | Other seven categories | 116,903 | 13.7% |
 
 - The top three categories made up **62.4%** of all records.
-- Broad labels hide different repairs. **Unsanitary Condition** is mostly Pests (72,598), Mold (38,477) and Garbage/Recycling Storage (20,061). **Heat/Hot Water** splits into Entire Building (209,791) and Apartment Only (108,861).
+- Broad labels hide different repairs. **Unsanitary Condition** is mostly Pests (72,598), Mold (38,477) and Garbage/Recycling Storage (20,061). **Heat/Hot Water** splits into Entire Building (209,791, 65.8%) and Apartment Only (108,861, 34.2%). Both shares use Heat/Hot Water records as the denominator.
 
 ### Finding 2: January's volume is two and a half times August's
 
@@ -227,7 +236,7 @@ All figures are for NYC HPD problem records received in 2025. Every number below
 | October | 81,378 | 32,005 | 39.3% |
 | December | 111,906 | 64,113 | 57.3% |
 
-- The peak-to-low ratio is **2.50** (January ÷ August).
+- The peak-to-low ratio is **2.50** (January ÷ August). June recorded 46,989, only 25 more than August (46,964), making the two months effectively tied at the low point.
 - Records outside Heat/Hot Water stayed between 39,406 (February) and 49,820 (January) in every month of the year, so most of the swing comes from the leading category. All 12 months are in `month_counts` and `leader_by_month` in `summary.json`.
 - This is one calendar year. It shows the 2025 pattern, not proof of a recurring season.
 
@@ -258,7 +267,7 @@ Each share divides a borough's Heat/Hot Water records by **all records in that b
 | Electric | 34,406 | 434 | 33,972 | 4.8% |
 | **All categories** | **856,280** | **149,433 (17.5%)** | **706,847** | |
 
-- **95.6%** of flagged records are Heat/Hot Water, and four categories contain records marked as duplicates.
+- **95.6%** of flagged records are Heat/Hot Water, and the flag occurs in only four major categories: Heat/Hot Water (142,804), Plumbing (3,794), General (2,401) and Electric (434).
 - After exclusion, Heat/Hot Water still ranks first, but its share falls by **12.3 percentage points**. The top three keep the same order.
 - Heat/Hot Water has a large building-wide subcategory. One possible explanation is that several tenants report the same outage. The snapshot aggregates minor categories and duplicate flags in separate views, so testing that explanation would require linked records.
 
@@ -341,7 +350,7 @@ Query syntax: [Socrata query documentation](https://dev.socrata.com/docs/queries
 
 ## 9. How to run
 
-**Requirements.** Python 3. The analysis was verified with Python 3.14.7. [`ds/requirements.txt`](ds/requirements.txt) lists `nbformat`, `nbclient` and `ipykernel`, which are only needed to rebuild the notebook. The collection and analysis scripts use the standard library.
+**Requirements.** Python 3. The analysis was tested with Python 3.13.14 and 3.14.7. The notebook was executed with Python 3.14.7. [`ds/requirements.txt`](ds/requirements.txt) lists `nbformat`, `nbclient` and `ipykernel`, which are only needed to rebuild the notebook. The collection and analysis scripts use the standard library.
 
 ### 9.1 Reproduce the results offline (default)
 
@@ -358,7 +367,7 @@ python build_notebook.py    # regenerates and executes "Data Science Explorer.ip
 
 ### 9.2 Refresh from the live API
 
-Needs internet. HPD corrects records over time, so a fresh pull can change the numbers.
+`fetch_data.py` needs internet access to query HPD, and `render_charts.py` needs it to request images from QuickChart. HPD can revise records after collection, so a fresh snapshot can differ.
 
 ```bash
 cd ds
@@ -380,7 +389,13 @@ jupyter notebook "Data Science Explorer.ipynb"
 
 ### 9.4 Run the Tenant Trail app
 
-See [`tenant_trail/README.md`](tenant_trail/README.md). Short version: `cd tenant_trail && flutter pub get && flutter run`, then sign in as `tenant@tenanttrail.demo` or `landlord@tenanttrail.demo` with password `password123`.
+From the repository root, with Flutter installed, run:
+
+```bash
+cd tenant_trail && flutter pub get && flutter run
+```
+
+The default backend uses in-memory demo data. Sign in with `tenant@tenanttrail.demo` or `landlord@tenanttrail.demo`. Both accounts use `password123`. [Demo account definitions](tenant_trail/lib/backend/data/mock/mock_store.dart)
 
 ### 9.5 Troubleshooting
 
@@ -446,7 +461,7 @@ Views: `total`, `month_borough_category`, `major_minor_category` (section 4.3).
 | Offline rerun reproduces the committed metrics | `python analysis.py` | `summary.json` identical |
 | Notebook executes against the snapshot | `python build_notebook.py` | 7 code cells executed |
 
-The notebook is generated from `build_notebook.py`, so to change its text, edit that script and rebuild rather than editing the `.ipynb` by hand.
+The executed notebook embeds the same PNG files shown with the findings above. The notebook is generated from `build_notebook.py`, so to change its text, edit that script and rebuild rather than editing the `.ipynb` by hand.
 
 ---
 
@@ -491,7 +506,7 @@ Tenant-Trail-DS/
 │   └── results/
 │       ├── summary.json              ← all computed metrics
 │       └── top_categories.png · monthly_trends.png · borough_mix.png · duplicate_flags.png
-└── tenant_trail/                     ← partner Flutter app (see tenant_trail/README.md)
+└── tenant_trail/                     ← partner Flutter app at the pinned staging commit
     ├── lib/                          ← app source (backend/, features/, core/)
     ├── supabase/migrations/          ← database schema, 0000–0005
     ├── test/                         ← Flutter tests
@@ -502,7 +517,7 @@ Tenant-Trail-DS/
 
 ## 15. Team and acknowledgements
 
-The **Tenant Trail team** developed the partner application ([chapsuy/Tenant-Trail](https://github.com/chapsuy/Tenant-Trail/tree/main)). **NYC HPD** publishes the underlying maintenance data through NYC Open Data. See also the [repository contributors](https://github.com/loreyn-loreyn/Tenant-Trail-DS/graphs/contributors).
+The **Tenant Trail team** developed the partner application ([chapsuy/Tenant-Trail](https://github.com/chapsuy/Tenant-Trail/tree/9a705fc0a0f90c5a72cfee73d2c80b2096d63a35)). **NYC HPD** publishes the underlying maintenance data through NYC Open Data. See also the [repository contributors](https://github.com/loreyn-loreyn/Tenant-Trail-DS/graphs/contributors).
 
 ---
 
@@ -514,4 +529,4 @@ The **Tenant Trail team** developed the partner application ([chapsuy/Tenant-Tra
 4. Boxer, K. S., Hong, B., Kontokosta, C. E., & Neill, D. B. (2025). Estimating reporting bias in 311 complaint data. *The Annals of Applied Statistics, 19*(2), 1691–1713. https://cs.nyu.edu/~neill/papers/AOAS2003.pdf
 5. Tyler Technologies. *Socrata Open Data API: Queries*. https://dev.socrata.com/docs/queries/
 6. QuickChart. *Chart rendering documentation*. https://quickchart.io/documentation/
-7. Tenant Trail partner application. https://github.com/chapsuy/Tenant-Trail/tree/main
+7. Tenant Trail partner application. https://github.com/chapsuy/Tenant-Trail/tree/9a705fc0a0f90c5a72cfee73d2c80b2096d63a35

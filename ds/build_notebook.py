@@ -85,7 +85,7 @@ for borough, share in sorted(shares.items(), key=lambda item: -item[1]):
     print(f"{borough:14} {share:6.1%}  ({result['borough_counts'][borough]:,} total records)")"""),
             md("""## 6. Check the influence of duplicate flags
 
-We repeat the category totals after excluding the rows HPD flags as duplicates. Rows with an unknown flag, if present, stay in the retained counts. This sensitivity check keeps the provider's definition separate from Tenant Trail's possible-duplicate suggestion, which compares descriptions and lets users decide."""),
+We repeat the category totals after excluding the rows HPD flags as duplicates. Rows with an unknown flag, if present, stay in the retained counts. HPD defines duplicates for its own records. Tenant Trail would need its own criteria for deciding when reports refer to the same repair."""),
             code("""display(Image(filename=str(OUTPUT / "duplicate_flags.png"), width=820))
 flagged = result["duplicate_flags"].get("Yes", 0)
 print(f"Flagged duplicate: {flagged:,} ({flagged / result['total']:.1%})")
@@ -96,13 +96,13 @@ retained = result["rank_without_flagged"]
 print(f"Leading category share after exclusion: {retained[leader] / sum(retained.values()):.1%}")"""),
             md("""## 7. Findings and application to Tenant Trail
 
-- **Category design.** Use the city results to propose which labels and examples to test with the Tenant Trail team. Inspect the minor categories before mapping an HPD major category to the app. Heat/hot water, for example, can involve different equipment and may have different local demand.
+- **Category design.** Use the city results to propose which labels and examples to test with the Tenant Trail team. Inspect the minor categories before mapping an HPD major category to the app. For Heat/Hot Water, HPD distinguishes building-wide problems from those affecting a single apartment.
 - **Reporting workload.** Compare monthly counts to plan what a dashboard should display. A pilot in Tenant Trail's actual service area is needed before forecasting workload.
 - **Duplicate reporting.** Display counts at a clearly labeled grain, such as submitted reports and separately tracked repair problems. Use a possible-duplicate prompt to link reports when users confirm the match.
 - **Interpretation.** The source reflects completed reporting actions to HPD and may miss problems residents never report. Observed counts depend on factors such as housing stock, access, reporting practices, and provider definitions. This analysis contains no repair-duration or confirmed-resolution measurement.
 
 The minor-category breakdown illustrates why an app taxonomy review matters."""),
-            code("""for channel in ("UNSANITARY CONDITION", "WATER LEAK", "DOOR/WINDOW"):
+            code("""for channel in ("UNSANITARY CONDITION", "WATER LEAK", "DOOR/WINDOW", "HEAT/HOT WATER"):
     print(channel.title())
     for item in result["top_minor_by_major"][channel]:
         print(f"  {item['label'].title()}: {item['count']:,}")"""),
@@ -125,7 +125,8 @@ Review the category examples and the meaning of a duplicate. Ask whether the tea
         resources={"metadata": {"path": str(ROOT)}},
     ).execute()
     nbf.validate(notebook)
-    nbf.write(notebook, OUTPUT)
+    with OUTPUT.open("w", encoding="utf-8", newline="\n") as stream:
+        nbf.write(notebook, stream)
     print(f"Executed {sum(cell.cell_type == 'code' for cell in notebook.cells)} cells.")
 
 

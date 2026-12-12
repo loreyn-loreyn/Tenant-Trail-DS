@@ -109,7 +109,7 @@ def main():
     result = explore(groups, minors)
     result["retrieved_at_utc"] = snapshot["retrieved_at_utc"]
     OUTPUT.mkdir(exist_ok=True)
-    (OUTPUT / "summary.json").write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")
+    (OUTPUT / "summary.json").write_bytes((json.dumps(result, indent=2) + "\n").encode("utf-8"))
     print(json.dumps({key: value for key, value in result.items() if key != "top_minor_by_major"}, indent=2))
 
 
