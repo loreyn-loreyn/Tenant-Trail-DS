@@ -1,4 +1,4 @@
-import 'package:flutter/services.dart';
+﻿import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -393,49 +393,62 @@ class _LandlordHomeScreenState extends ConsumerState<LandlordHomeScreen> {
   Widget build(BuildContext context) {
     final homeData = ref.watch(landlordHomeProvider);
 
-    return Scaffold(
-      backgroundColor: const Color(0xFFFAF9F6),
-      body: SafeArea(
-        child: RefreshIndicator(
-          color: const Color(0xFF236138),
-          onRefresh: () => _refresh(ref),
-          child: SingleChildScrollView(
-            physics: const AlwaysScrollableScrollPhysics(),
-            padding: const EdgeInsets.only(bottom: 96),
-            child: homeData.when(
-              loading: () => const Padding(
-                padding: EdgeInsets.symmetric(vertical: 100),
-                child: Center(
-                  child: CircularProgressIndicator(color: Color(0xFF236138)),
-                ),
-              ),
-              error: (error, stackTrace) => Padding(
-                padding: const EdgeInsets.all(24),
-                child: Column(
-                  children: [
-                    const Icon(
-                      Icons.error_outline_rounded,
-                      size: 40,
-                      color: Color(0xFF236138),
-                    ),
-                    const SizedBox(height: 12),
-                    const Text(
-                      'Unable to load your homepage.',
-                      textAlign: TextAlign.center,
-                    ),
-                    const SizedBox(height: 8),
-                    TextButton(
-                      onPressed: () {
-                        ref.invalidate(landlordHomeProvider);
-                      },
-                      child: const Text('Try again'),
-                    ),
-                  ],
-                ),
-              ),
-              data: (data) => _buildHomeContent(context, ref, data),
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle.light,
+      child: Scaffold(
+        backgroundColor: const Color(0xFFF6F5F0),
+        body: Column(
+          children: [
+            Container(
+              color: const Color(0xFF163B26),
+              height: MediaQuery.paddingOf(context).top,
             ),
-          ),
+            Expanded(
+              child: RefreshIndicator(
+                color: const Color(0xFF163B26),
+                onRefresh: () => _refresh(ref),
+                child: SingleChildScrollView(
+                  physics: const AlwaysScrollableScrollPhysics(),
+                  padding: const EdgeInsets.only(bottom: 120),
+                  child: homeData.when(
+                    loading: () => const Padding(
+                      padding: EdgeInsets.symmetric(vertical: 140),
+                      child: Center(
+                        child: CircularProgressIndicator(
+                          color: Color(0xFF163B26),
+                        ),
+                      ),
+                    ),
+                    error: (error, stackTrace) => Padding(
+                      padding: const EdgeInsets.all(24),
+                      child: Column(
+                        children: [
+                          const Icon(
+                            Icons.error_outline_rounded,
+                            size: 40,
+                            color: Color(0xFF163B26),
+                          ),
+                          const SizedBox(height: 12),
+                          const Text(
+                            'Unable to load your homepage.',
+                            textAlign: TextAlign.center,
+                          ),
+                          const SizedBox(height: 8),
+                          TextButton(
+                            onPressed: () {
+                              ref.invalidate(landlordHomeProvider);
+                            },
+                            child: const Text('Try again'),
+                          ),
+                        ],
+                      ),
+                    ),
+                    data: (data) => _buildHomeContent(context, ref, data),
+                  ),
+                ),
+              ),
+            ),
+          ],
         ),
       ),
     );

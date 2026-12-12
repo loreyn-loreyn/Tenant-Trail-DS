@@ -1,4 +1,4 @@
-import 'package:flutter/gestures.dart';
+﻿import 'package:flutter/gestures.dart';
 import 'package:material_ui/material_ui.dart';
 
 enum LegalDocumentType { termsOfService, privacyPolicy }
@@ -13,13 +13,13 @@ class _LegalSection {
 class _LegalTheme {
   const _LegalTheme._();
 
-  static const Color surface = Color(0xFFF1F7F2);
+  static const Color surface = Color(0xFFF6F5F0);
   static const Color cardFill = Color(0xFFFFFFFF);
-  static const Color green = Color(0xFF3D7A4F);
-  static const Color darkGreen = Color(0xFF236138);
-  static const Color bodyText = Color(0xFF615E56);
-  static const Color subtitleText = Color(0xFF475569);
-  static const Color border = Color(0xFFC0C9BE);
+  static const Color green = Color(0xFF163B26);
+  static const Color darkGreen = Color(0xFF163B26);
+  static const Color bodyText = Color(0xFF18221C);
+  static const Color subtitleText = Color(0xFF4E5D53);
+  static const Color border = Color(0xFFE2DFD5);
 }
 
 const List<_LegalSection> _termsSections = [
@@ -357,57 +357,71 @@ class _SignUpLegalConsentDialogState extends State<_SignUpLegalConsentDialog> {
 
   @override
   Widget build(BuildContext context) {
+    const forestDark = Color(0xFF163B26);
+    const forestMid = Color(0xFF1F5634);
+    const forestSoft = Color(0xFFEAF3EC);
+    const paper = Color(0xFFF6F5F0);
+    const ink = Color(0xFF18221C);
+    const secondary = Color(0xFF4E5D53);
+    const line = Color(0xFFE2DFD5);
+
     return Dialog(
-      backgroundColor: _LegalTheme.surface,
+      backgroundColor: Colors.white,
+      surfaceTintColor: Colors.transparent,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
-      insetPadding: const EdgeInsets.symmetric(horizontal: 24, vertical: 24),
+      insetPadding: const EdgeInsets.symmetric(horizontal: 22, vertical: 24),
       child: Padding(
-        padding: const EdgeInsets.fromLTRB(24, 24, 24, 20),
+        padding: const EdgeInsets.fromLTRB(24, 26, 24, 18),
         child: Column(
           mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Container(
-              width: 52,
-              height: 52,
-              decoration: BoxDecoration(
-                color: _LegalTheme.green.withValues(alpha: 0.12),
-                borderRadius: BorderRadius.circular(16),
-              ),
-              alignment: Alignment.center,
-              child: const Icon(
-                Icons.verified_user_outlined,
-                color: _LegalTheme.darkGreen,
-                size: 26,
-              ),
+            const Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  'Review & Accept',
+                  style: TextStyle(
+                    fontFamily: 'Manrope',
+                    fontWeight: FontWeight.w800,
+                    fontSize: 22,
+                    letterSpacing: -0.3,
+                    color: ink,
+                  ),
+                ),
+                SizedBox(height: 4),
+                Text(
+                  'One quick step before setting up your account.',
+                  style: TextStyle(
+                    fontFamily: 'Manrope',
+                    fontWeight: FontWeight.w500,
+                    fontSize: 14,
+                    color: secondary,
+                  ),
+                ),
+              ],
             ),
             const SizedBox(height: 16),
             const Text(
-              'Review & Accept',
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                fontFamily: 'Manrope',
-                fontWeight: FontWeight.w800,
-                fontSize: 20,
-                color: _LegalTheme.darkGreen,
-              ),
-            ),
-            const SizedBox(height: 8),
-            const Text(
               'Before creating your account and choosing your role, please review and accept our legal policies.',
-              textAlign: TextAlign.center,
               style: TextStyle(
                 fontFamily: 'Manrope',
                 fontWeight: FontWeight.w400,
-                fontSize: 13,
+                fontSize: 14,
                 height: 1.5,
-                color: _LegalTheme.subtitleText,
+                color: secondary,
               ),
             ),
-            const SizedBox(height: 16),
-            Row(
-              children: [
-                Expanded(
-                  child: _PolicyPreviewChip(
+            const SizedBox(height: 18),
+            Container(
+              decoration: BoxDecoration(
+                color: paper,
+                borderRadius: BorderRadius.circular(16),
+                border: Border.all(color: line),
+              ),
+              child: Column(
+                children: [
+                  _PolicyListRow(
                     icon: Icons.description_outlined,
                     label: 'Terms of Service',
                     onTap: () => showLegalDocumentSheet(
@@ -415,10 +429,8 @@ class _SignUpLegalConsentDialogState extends State<_SignUpLegalConsentDialog> {
                       LegalDocumentType.termsOfService,
                     ),
                   ),
-                ),
-                const SizedBox(width: 10),
-                Expanded(
-                  child: _PolicyPreviewChip(
+                  const Divider(height: 1, indent: 48, endIndent: 14, color: line),
+                  _PolicyListRow(
                     icon: Icons.privacy_tip_outlined,
                     label: 'Privacy Policy',
                     onTap: () => showLegalDocumentSheet(
@@ -426,25 +438,25 @@ class _SignUpLegalConsentDialogState extends State<_SignUpLegalConsentDialog> {
                       LegalDocumentType.privacyPolicy,
                     ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
             const SizedBox(height: 16),
             InkWell(
               onTap: () => setState(() => _accepted = !_accepted),
-              borderRadius: BorderRadius.circular(16),
-              child: Container(
+              borderRadius: BorderRadius.circular(14),
+              child: AnimatedContainer(
+                duration: const Duration(milliseconds: 160),
                 padding: const EdgeInsets.symmetric(
-                  horizontal: 12,
-                  vertical: 12,
+                  horizontal: 14,
+                  vertical: 14,
                 ),
                 decoration: BoxDecoration(
-                  color: _LegalTheme.cardFill.withValues(alpha: 0.85),
-                  borderRadius: BorderRadius.circular(16),
+                  color: _accepted ? forestSoft : Colors.white,
+                  borderRadius: BorderRadius.circular(14),
                   border: Border.all(
-                    color: _accepted
-                        ? _LegalTheme.green
-                        : _LegalTheme.border.withValues(alpha: 0.6),
+                    color: _accepted ? forestMid : line,
+                    width: _accepted ? 1.5 : 1.2,
                   ),
                 ),
                 child: Row(
@@ -457,22 +469,22 @@ class _SignUpLegalConsentDialogState extends State<_SignUpLegalConsentDialog> {
                         value: _accepted,
                         onChanged: (value) =>
                             setState(() => _accepted = value ?? false),
-                        activeColor: _LegalTheme.green,
+                        activeColor: forestDark,
                         shape: RoundedRectangleBorder(
                           borderRadius: BorderRadius.circular(6),
                         ),
                       ),
                     ),
-                    const SizedBox(width: 10),
+                    const SizedBox(width: 12),
                     Expanded(
                       child: RichText(
                         text: TextSpan(
                           style: const TextStyle(
                             fontFamily: 'Manrope',
                             fontWeight: FontWeight.w500,
-                            fontSize: 12,
+                            fontSize: 13.5,
                             height: 1.45,
-                            color: _LegalTheme.bodyText,
+                            color: ink,
                           ),
                           children: [
                             const TextSpan(
@@ -483,7 +495,7 @@ class _SignUpLegalConsentDialogState extends State<_SignUpLegalConsentDialog> {
                               recognizer: _termsRecognizer,
                               style: const TextStyle(
                                 fontWeight: FontWeight.w700,
-                                color: _LegalTheme.green,
+                                color: forestMid,
                                 decoration: TextDecoration.underline,
                               ),
                             ),
@@ -493,7 +505,7 @@ class _SignUpLegalConsentDialogState extends State<_SignUpLegalConsentDialog> {
                               recognizer: _privacyRecognizer,
                               style: const TextStyle(
                                 fontWeight: FontWeight.w700,
-                                color: _LegalTheme.green,
+                                color: forestMid,
                                 decoration: TextDecoration.underline,
                               ),
                             ),
@@ -510,20 +522,18 @@ class _SignUpLegalConsentDialogState extends State<_SignUpLegalConsentDialog> {
             SizedBox(
               width: double.infinity,
               height: 52,
-              child: ElevatedButton(
+              child: FilledButton(
                 onPressed: _accepted
                     ? () => Navigator.pop(context, true)
                     : null,
-                style: ElevatedButton.styleFrom(
-                  backgroundColor: _LegalTheme.green,
+                style: FilledButton.styleFrom(
+                  backgroundColor: forestDark,
                   foregroundColor: Colors.white,
-                  disabledBackgroundColor: _LegalTheme.green.withValues(
-                    alpha: 0.35,
-                  ),
-                  disabledForegroundColor: Colors.white.withValues(alpha: 0.8),
+                  disabledBackgroundColor: forestDark.withValues(alpha: 0.35),
+                  disabledForegroundColor: Colors.white.withValues(alpha: 0.85),
                   elevation: 0,
                   shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(48),
+                    borderRadius: BorderRadius.circular(16),
                   ),
                 ),
                 child: const Text(
@@ -531,21 +541,23 @@ class _SignUpLegalConsentDialogState extends State<_SignUpLegalConsentDialog> {
                   style: TextStyle(
                     fontFamily: 'Manrope',
                     fontWeight: FontWeight.w700,
-                    fontSize: 14,
+                    fontSize: 15.5,
                   ),
                 ),
               ),
             ),
             const SizedBox(height: 6),
-            TextButton(
-              onPressed: () => Navigator.pop(context, false),
-              child: const Text(
-                'Decline',
-                style: TextStyle(
-                  fontFamily: 'Manrope',
-                  fontWeight: FontWeight.w600,
-                  fontSize: 13,
-                  color: _LegalTheme.subtitleText,
+            Center(
+              child: TextButton(
+                onPressed: () => Navigator.pop(context, false),
+                child: const Text(
+                  'Decline',
+                  style: TextStyle(
+                    fontFamily: 'Manrope',
+                    fontWeight: FontWeight.w600,
+                    fontSize: 14.5,
+                    color: secondary,
+                  ),
                 ),
               ),
             ),
@@ -556,8 +568,8 @@ class _SignUpLegalConsentDialogState extends State<_SignUpLegalConsentDialog> {
   }
 }
 
-class _PolicyPreviewChip extends StatelessWidget {
-  const _PolicyPreviewChip({
+class _PolicyListRow extends StatelessWidget {
+  const _PolicyListRow({
     required this.icon,
     required this.label,
     required this.onTap,
@@ -569,24 +581,33 @@ class _PolicyPreviewChip extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return OutlinedButton.icon(
-      onPressed: onTap,
-      icon: Icon(icon, size: 16, color: _LegalTheme.darkGreen),
-      label: Text(
-        label,
-        overflow: TextOverflow.ellipsis,
-        style: const TextStyle(
-          fontFamily: 'Manrope',
-          fontWeight: FontWeight.w600,
-          fontSize: 11,
-          color: _LegalTheme.darkGreen,
+    return InkWell(
+      onTap: onTap,
+      borderRadius: BorderRadius.circular(16),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 13),
+        child: Row(
+          children: [
+            Icon(icon, size: 20, color: const Color(0xFF163B26)),
+            const SizedBox(width: 12),
+            Expanded(
+              child: Text(
+                label,
+                style: const TextStyle(
+                  fontFamily: 'Manrope',
+                  fontWeight: FontWeight.w700,
+                  fontSize: 14.5,
+                  color: Color(0xFF18221C),
+                ),
+              ),
+            ),
+            const Icon(
+              Icons.chevron_right_rounded,
+              size: 20,
+              color: Color(0xFF4E5D53),
+            ),
+          ],
         ),
-      ),
-      style: OutlinedButton.styleFrom(
-        backgroundColor: _LegalTheme.cardFill.withValues(alpha: 0.75),
-        side: BorderSide(color: _LegalTheme.border.withValues(alpha: 0.7)),
-        padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 10),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
       ),
     );
   }

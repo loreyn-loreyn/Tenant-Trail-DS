@@ -1,6 +1,4 @@
-import 'dart:ui' show ImageFilter;
-
-import 'package:flutter_riverpod/flutter_riverpod.dart';
+﻿import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../../core/widgets/tenant_trail_branding.dart';
@@ -24,87 +22,84 @@ class TenantHomeScreen extends ConsumerWidget {
     final homeData = ref.watch(tenantHomeProvider);
 
     return Scaffold(
-      backgroundColor: const Color(0xFFDCEFE4),
-      body: SafeArea(
-        child: RefreshIndicator(
-          color: const Color(0xFF236138),
-          onRefresh: () async {
-            ref.invalidate(tenantHomeProvider);
-
-            try {
-              await ref.read(tenantHomeProvider.future);
-            } catch (_) {}
-          },
-          child: SingleChildScrollView(
-            physics: const AlwaysScrollableScrollPhysics(),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(16),
-                  child: BackdropFilter(
-                    filter: ImageFilter.blur(sigmaX: 20, sigmaY: 20),
-                    child: Container(
-                      width: double.infinity,
-                      height: 65,
-                      padding: const EdgeInsets.symmetric(horizontal: 20),
-                      decoration: BoxDecoration(
-                        color: const Color(0xFFFDF9F5).withValues(alpha: 0.6),
-                        border: Border.all(
-                          color: Colors.white.withValues(alpha: 0.4),
-                          width: 1,
-                        ),
-                      ),
-                      alignment: Alignment.centerLeft,
-                      child: const TenantTrailBranding(
-                        logoSize: 40,
-                        showTagline: false,
-                        horizontal: true,
-                      ),
-                    ),
-                  ),
+      backgroundColor: const Color(0xFFF6F5F0),
+      body: Column(
+        children: [
+          Container(
+            width: double.infinity,
+            decoration: const BoxDecoration(
+              gradient: LinearGradient(
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+                colors: [Color(0xFF163B26), Color(0xFF1F5634)],
+              ),
+              borderRadius: BorderRadius.vertical(bottom: Radius.circular(28)),
+            ),
+            child: const SafeArea(
+              bottom: false,
+              child: Padding(
+                padding: EdgeInsets.fromLTRB(20, 12, 20, 18),
+                child: TenantTrailBranding(
+                  logoSize: 38,
+                  titleFontSize: 19,
+                  showTagline: false,
+                  horizontal: true,
+                  lightOnDark: true,
+                  logoSpacing: 10,
                 ),
-                Padding(
-                  padding: const EdgeInsets.fromLTRB(20, 24, 20, 96),
-                  child: homeData.when(
-                    loading: () => const Center(
-                      child: Padding(
-                        padding: EdgeInsets.symmetric(vertical: 80),
-                        child: CircularProgressIndicator(
-                          color: Color(0xFF236138),
-                        ),
-                      ),
-                    ),
-                    error: (error, stackTrace) => Center(
-                      child: Column(
-                        children: [
-                          const Icon(
-                            Icons.error_outline_rounded,
-                            size: 40,
-                            color: Color(0xFF973600),
-                          ),
-                          const SizedBox(height: 12),
-                          const Text(
-                            'Unable to load your homepage.',
-                            textAlign: TextAlign.center,
-                          ),
-                          const SizedBox(height: 12),
-                          TextButton(
-                            onPressed: () {
-                              ref.invalidate(tenantHomeProvider);
-                            },
-                            child: const Text('Try again'),
-                          ),
-                        ],
-                      ),
-                    ),
-                    data: (data) => _buildHomeContent(context, ref, data),
-                  ),
-                ),
-              ],
+              ),
             ),
           ),
-        ),
+          Expanded(
+            child: RefreshIndicator(
+              color: const Color(0xFF163B26),
+              onRefresh: () async {
+                ref.invalidate(tenantHomeProvider);
+                try {
+                  await ref.read(tenantHomeProvider.future);
+                } catch (_) {}
+              },
+              child: SingleChildScrollView(
+                physics: const AlwaysScrollableScrollPhysics(),
+                padding: const EdgeInsets.fromLTRB(20, 22, 20, 120),
+                child: homeData.when(
+                  loading: () => const Center(
+                    child: Padding(
+                      padding: EdgeInsets.symmetric(vertical: 80),
+                      child: CircularProgressIndicator(
+                        color: Color(0xFF163B26),
+                      ),
+                    ),
+                  ),
+                  error: (error, stackTrace) => Center(
+                    child: Column(
+                      children: [
+                        const Icon(
+                          Icons.error_outline_rounded,
+                          size: 40,
+                          color: Color(0xFFB84A27),
+                        ),
+                        const SizedBox(height: 12),
+                        const Text(
+                          'Unable to load your homepage.',
+                          textAlign: TextAlign.center,
+                        ),
+                        const SizedBox(height: 12),
+                        TextButton(
+                          onPressed: () {
+                            ref.invalidate(tenantHomeProvider);
+                          },
+                          child: const Text('Try again'),
+                        ),
+                      ],
+                    ),
+                  ),
+                  data: (data) => _buildHomeContent(context, ref, data),
+                ),
+              ),
+            ),
+          ),
+        ],
       ),
     );
   }

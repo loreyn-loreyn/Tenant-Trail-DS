@@ -1,4 +1,4 @@
-import 'package:material_ui/material_ui.dart';
+﻿import 'package:material_ui/material_ui.dart';
 
 class AppBottomNav extends StatefulWidget {
   const AppBottomNav({
@@ -83,10 +83,10 @@ class _AppBottomNavState extends State<AppBottomNav>
   @override
   Widget build(BuildContext context) {
     const double barHeight = 62;
-    const double bubbleSize = 52;
+    const double bubbleSize = 54;
     const double barTopOffset = 20;
     const double totalHeight = barHeight + barTopOffset;
-    const double innerInset = 12;
+    const double innerInset = 24;
 
     return SafeArea(
       minimum: const EdgeInsets.fromLTRB(24, 0, 24, 12),
@@ -138,9 +138,9 @@ class _AppBottomNavState extends State<AppBottomNav>
                           boxShadow: [
                             BoxShadow(
                               color: AppBottomNav._barColor.withValues(
-                                alpha: 0.25,
+                                alpha: 0.26,
                               ),
-                              blurRadius: 10,
+                              blurRadius: 12,
                               offset: const Offset(0, 4),
                             ),
                           ],
@@ -237,9 +237,9 @@ class _CurvedNavPainter extends CustomPainter {
 
   @override
   void paint(Canvas canvas, Size size) {
-    const double cornerRadius = 22;
-    const double notchHalfWidth = 47;
-    const double notchDepth = 41;
+    const double cornerRadius = 24;
+    const double notchHalfWidth = 50;
+    const double notchDepth = 43;
 
     final notchStart = (centerX - notchHalfWidth).clamp(
       cornerRadius,
@@ -249,23 +249,25 @@ class _CurvedNavPainter extends CustomPainter {
       cornerRadius,
       size.width - cornerRadius,
     );
+    final leftSpan = centerX - notchStart;
+    final rightSpan = notchEnd - centerX;
 
     final path = Path()
       ..moveTo(0, cornerRadius)
       ..quadraticBezierTo(0, 0, cornerRadius, 0)
       ..lineTo(notchStart, 0)
       ..cubicTo(
-        notchStart + notchHalfWidth * 0.45,
+        notchStart + leftSpan * 0.36,
         0,
-        centerX - notchHalfWidth * 0.55,
+        centerX - leftSpan * 0.62,
         notchDepth,
         centerX,
         notchDepth,
       )
       ..cubicTo(
-        centerX + notchHalfWidth * 0.55,
+        centerX + rightSpan * 0.62,
         notchDepth,
-        notchEnd - notchHalfWidth * 0.45,
+        notchEnd - rightSpan * 0.36,
         0,
         notchEnd,
         0,

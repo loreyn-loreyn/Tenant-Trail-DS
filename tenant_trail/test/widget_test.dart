@@ -3,6 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:material_ui/material_ui.dart';
 import 'package:tenant_trail/core/widgets/tenant_trail_branding.dart';
 import 'package:tenant_trail/features/onboarding/welcome_screen.dart';
+import 'package:tenant_trail/features/splash/animated_splash_screen.dart';
 import 'package:tenant_trail/main.dart';
 
 Finder _paginationIndicators() {
@@ -128,4 +129,20 @@ void main() {
       expect(tester.takeException(), isNull);
     },
   );
+
+  testWidgets('animated splash zooms in and dismisses cleanly', (tester) async {
+    await tester.pumpWidget(
+      const ProviderScope(child: TenantTrailApp(showSplash: true)),
+    );
+
+    expect(find.byType(AnimatedSplashScreen), findsOneWidget);
+    expect(_assetImage('assets/images/app_icon.png'), findsOneWidget);
+
+    await tester.pump(const Duration(milliseconds: 400));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(AnimatedSplashScreen), findsNothing);
+    expect(find.text('Your Home, All in One Place'), findsOneWidget);
+    expect(tester.takeException(), isNull);
+  });
 }

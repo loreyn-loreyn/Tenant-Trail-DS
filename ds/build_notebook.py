@@ -31,7 +31,7 @@ Tenant Trail lets tenants and landlords log maintenance problems, select categor
 3. How does the leading category's share differ across boroughs?
 4. How does excluding provider-flagged duplicate records change the category ranking?
 
-Partner application: [Tenant Trail](https://github.com/chapsuy/Tenant-Trail/tree/main)."""),
+Partner application: [Tenant Trail](https://github.com/chapsuy/Tenant-Trail/tree/9cec75d512c8157de3f85738c91881614bb8871b)."""),
             md("""## 1. Dataset and API
 
 The [NYC HPD Housing Maintenance Code Complaints and Problems dataset](https://data.cityofnewyork.us/d/ygpa-z7cr) is available through a JSON API. One complaint can include several problems, so each observation counted below is a **problem record**. The query includes all twelve months of 2025 by the source's received date.
@@ -106,9 +106,7 @@ The minor-category breakdown illustrates why an app taxonomy review matters.""")
     print(channel.title())
     for item in result["top_minor_by_major"][channel]:
         print(f"  {item['label'].title()}: {item['count']:,}")"""),
-            md("""
-
-### Follow-up with the Tenant Trail team
+            md("""### Follow-up with the Tenant Trail team
 
 Review the category examples and the meaning of a duplicate. Ask whether the team can share aggregate counts by local month and category, and compare those with the external patterns before changing the app's taxonomy."""),
             md("""## References
@@ -117,7 +115,7 @@ Review the category examples and the meaning of a duplicate. Ask whether the tea
 2. NYC Department of Housing Preservation and Development. [Metrics & Open Data — Complaints File](https://www.nyc.gov/site/hpd/about/open-data.page). Explains the complaint-to-problem relationship.
 3. City of New York. [Housing Preservation and Development, FY 2026 Mayor's Management Report](https://www.nyc.gov/assets/operations/downloads/pdf/mmr2026/hpd.pdf). Discusses agency reporting metrics and duplicate problems.
 4. Tyler Technologies. [Socrata Open Data API reference](https://dev.socrata.com/docs/queries/). Query syntax for selection, filters, and aggregation.
-5. Tenant Trail. [Partner application](https://github.com/chapsuy/Tenant-Trail/tree/main)."""),
+5. Tenant Trail. [Partner application (main, commit 9cec75d5)](https://github.com/chapsuy/Tenant-Trail/tree/9cec75d512c8157de3f85738c91881614bb8871b)."""),
         ],
     )
     NotebookClient(

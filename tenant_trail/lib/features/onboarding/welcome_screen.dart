@@ -1,4 +1,4 @@
-import 'dart:async';
+﻿import 'dart:async';
 import 'dart:math' as math;
 
 import 'package:flutter/scheduler.dart';
@@ -378,7 +378,7 @@ class _WelcomeScreenState extends State<WelcomeScreen>
         : math.min(currentPage, _featurePageCount - 1);
 
     return Scaffold(
-      backgroundColor: const Color(0xFFA9D7BE),
+      backgroundColor: const Color(0xFFF6F5F0),
       body: LayoutBuilder(
         builder: (context, constraints) {
           final screenWidth = constraints.maxWidth;
@@ -436,9 +436,9 @@ class _WelcomeScreenState extends State<WelcomeScreen>
                                       decoration: BoxDecoration(
                                         shape: BoxShape.circle,
                                         color: activeDotIndex == index
-                                            ? const Color(0xFF236138)
+                                            ? const Color(0xFF163B26)
                                             : Colors.white.withValues(
-                                                alpha: 0.4,
+                                                alpha: 0.45,
                                               ),
                                       ),
                                     ),
@@ -534,22 +534,23 @@ class _FeaturePage extends StatelessWidget {
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontFamily: 'Manrope',
-                    fontWeight: FontWeight.w700,
+                    fontWeight: FontWeight.w800,
                     fontSize: compact ? 24 : 28,
                     height: 1.2,
-                    color: const Color(0xFF236138),
+                    letterSpacing: -0.4,
+                    color: const Color(0xFF163B26),
                   ),
                 ),
                 const SizedBox(height: 12),
                 Text(
                   description,
                   textAlign: TextAlign.center,
-                  style: const TextStyle(
+                  style: TextStyle(
                     fontFamily: 'Manrope',
-                    fontWeight: FontWeight.w400,
-                    fontSize: 15,
-                    height: 1.5,
-                    color: Color(0xFF404941),
+                    fontWeight: FontWeight.w500,
+                    fontSize: compact ? 14.5 : 15.5,
+                    height: 1.55,
+                    color: const Color(0xFF4E5D53),
                   ),
                 ),
               ],
@@ -578,9 +579,9 @@ class _WelcomePage extends StatelessWidget {
       builder: (context, constraints) {
         final compact =
             constraints.maxHeight < 460 || constraints.maxWidth < 340;
-        final logoSize = compact ? 124.0 : 160.0;
-        final titleSize = compact ? 32.0 : 40.0;
-        final taglineSize = compact ? 13.5 : 15.0;
+        final logoSize = compact ? 104.0 : 120.0;
+        final titleSize = compact ? 28.0 : 34.0;
+        final taglineSize = compact ? 15.0 : 16.5;
 
         return Center(
           child: Padding(
@@ -592,7 +593,7 @@ class _WelcomePage extends StatelessWidget {
                   logoSize: logoSize,
                   titleFontSize: titleSize,
                   taglineFontSize: taglineSize,
-                  logoSpacing: compact ? 14 : 20,
+                  logoSpacing: compact ? 18 : 24,
                   taglineSpacing: compact ? 8 : 10,
                   enableHero: true,
                   logoEntrance: logoEntrance,
@@ -665,26 +666,24 @@ class _GetStartedButtonState extends State<_GetStartedButton> {
         height: 64,
         alignment: Alignment.center,
         decoration: BoxDecoration(
-          color: _isPressed ? const Color(0xFFFDF9F5) : const Color(0xFF3D7A4F),
+          color: _isPressed ? const Color(0xFF1F5634) : const Color(0xFF163B26),
           borderRadius: BorderRadius.circular(16),
-          boxShadow: _isPressed
-              ? [
-                  BoxShadow(
-                    color: const Color(0xFF3D7A4F).withValues(alpha: 0.2),
-                    offset: const Offset(0, 12),
-                    blurRadius: 24,
-                  ),
-                ]
-              : [],
+          boxShadow: [
+            BoxShadow(
+              color: const Color(0xFF163B26).withValues(alpha: 0.22),
+              offset: const Offset(0, 8),
+              blurRadius: 20,
+            ),
+          ],
         ),
-        child: Text(
+        child: const Text(
           'Get Started',
           style: TextStyle(
             fontFamily: 'Manrope',
             fontWeight: FontWeight.w700,
-            fontSize: 16,
-            height: 1.5,
-            color: _isPressed ? const Color(0xFF615E56) : Colors.white,
+            fontSize: 16.5,
+            height: 1.4,
+            color: Colors.white,
           ),
         ),
       ),
@@ -703,7 +702,7 @@ class _OnboardingToAuthRoute extends PageRoute<void> {
   bool get maintainState => true;
 
   @override
-  Duration get transitionDuration => const Duration(milliseconds: 1100);
+  Duration get transitionDuration => const Duration(milliseconds: 1800);
 
   @override
   Duration get reverseTransitionDuration => const Duration(milliseconds: 750);

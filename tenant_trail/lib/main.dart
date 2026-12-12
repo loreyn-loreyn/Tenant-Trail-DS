@@ -10,6 +10,7 @@ import 'features/auth/tenant_signup_screen.dart';
 import 'features/onboarding/welcome_screen.dart';
 import 'features/shell/landlord_shell.dart';
 import 'features/shell/tenant_shell.dart';
+import 'features/splash/animated_splash_screen.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -17,11 +18,13 @@ Future<void> main() async {
   if (config.isCloud) {
     await initializeSupabaseClient(config);
   }
-  runApp(const ProviderScope(child: TenantTrailApp()));
+  runApp(const ProviderScope(child: TenantTrailApp(showSplash: true)));
 }
 
 class TenantTrailApp extends StatelessWidget {
-  const TenantTrailApp({super.key});
+  const TenantTrailApp({super.key, this.showSplash = false});
+
+  final bool showSplash;
 
   @override
   Widget build(BuildContext context) {
@@ -32,7 +35,36 @@ class TenantTrailApp extends StatelessWidget {
         fontFamily: 'Manrope',
         colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF236138)),
       ),
-      home: const AuthGate(),
+      home: showSplash ? const _SplashHost() : const AuthGate(),
+    );
+  }
+}
+
+class _SplashHost extends StatefulWidget {
+  const _SplashHost();
+
+  @override
+  State<_SplashHost> createState() => _SplashHostState();
+}
+
+class _SplashHostState extends State<_SplashHost> {
+  bool _splashComplete = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        const AuthGate(),
+        if (!_splashComplete)
+          AnimatedSplashScreen(
+            onComplete: () {
+              if (mounted) {
+                setState(() => _splashComplete = true);
+              }
+            },
+          ),
+      ],
     );
   }
 }
@@ -118,8 +150,8 @@ class _StartupLoadingScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return const Scaffold(
-      backgroundColor: Color(0xFFA9D7BE),
-      body: Center(child: CircularProgressIndicator(color: Color(0xFF236138))),
+      backgroundColor: Color(0xFFF6F5F0),
+      body: Center(child: CircularProgressIndicator(color: Color(0xFF163B26))),
     );
   }
 }
