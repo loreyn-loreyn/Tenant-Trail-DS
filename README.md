@@ -22,7 +22,7 @@
 
 | | |
 |---|---|
-| **Course** | Data Science |
+| **Course** | CS 412 – Fundamentals of Data Science (CS-4101) |
 | **Partner project** | [Tenant Trail](https://github.com/chapsuy/Tenant-Trail/tree/9cec75d512c8157de3f85738c91881614bb8871b) (Flutter and Supabase, `main` at `9cec75d5`) |
 | **Notebook** | [`ds/Data Science Explorer.ipynb`](ds/Data%20Science%20Explorer.ipynb) |
 | **Video presentation** | [Presentation](presentation.mp4) |
