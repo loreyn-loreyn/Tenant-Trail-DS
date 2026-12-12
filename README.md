@@ -517,6 +517,17 @@ Tenant-Trail-DS/
 
 ## 15. Team and acknowledgements
 
+### Group members
+
+| Name | GitHub |
+|---|---|
+| Sophia Loureine M. Bulanadi | [@loreyn-loreyn](https://github.com/loreyn-loreyn) |
+| Kriztel C. Garcia | [@AintKiel](https://github.com/AintKiel) |
+| Richard Crue Torres | [@RichardCrue](https://github.com/RichardCrue) |
+| Michaella P. Balagtas | [@CIMALLEAH](https://github.com/CIMALLEAH) |
+
+### Acknowledgements
+
 The **Tenant Trail team** developed the partner application ([chapsuy/Tenant-Trail](https://github.com/chapsuy/Tenant-Trail/tree/9cec75d512c8157de3f85738c91881614bb8871b)). **NYC HPD** publishes the underlying maintenance data through NYC Open Data. See also the [repository contributors](https://github.com/loreyn-loreyn/Tenant-Trail-DS/graphs/contributors).
 
 ---
