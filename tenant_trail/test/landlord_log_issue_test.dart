@@ -84,7 +84,13 @@ void main() {
     await tester.pumpWidget(const LogIssuePreviewApp());
     await _tap(tester, 'Landlord');
     const options = [
-      ('Low', Icons.keyboard_arrow_down_rounded, 0xFFEDF2F4, 0xFF4F6B73, 0xFF4F6B73),
+      (
+        'Low',
+        Icons.keyboard_arrow_down_rounded,
+        0xFFEDF2F4,
+        0xFF4F6B73,
+        0xFF4F6B73,
+      ),
       ('Mid', Icons.drag_handle_rounded, 0xFFFDF6E3, 0xFFB87A00, 0xFFB87A00),
       ('High', Icons.priority_high_rounded, 0xFFFDF0EC, 0xFFB84A27, 0xFFB84A27),
     ];

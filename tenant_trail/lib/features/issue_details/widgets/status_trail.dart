@@ -1,8 +1,8 @@
 import 'package:material_ui/material_ui.dart';
+
 import '../models/trail_step.dart';
 import '../../../core/theme/issue_details_colors.dart';
 
-/// Vertical trail of steps (check = done, ring = current, grey = pending).
 class StatusTrail extends StatelessWidget {
   const StatusTrail({super.key, required this.steps});
 
@@ -70,8 +70,8 @@ class _TrailRow extends StatelessWidget {
                             color: current
                                 ? DetailColors.primary
                                 : (pending
-                                    ? DetailColors.tertiary
-                                    : DetailColors.neutral),
+                                      ? DetailColors.tertiary
+                                      : DetailColors.neutral),
                           ),
                         ),
                       ),
@@ -183,7 +183,11 @@ class _Badge extends StatelessWidget {
       child: Row(
         mainAxisSize: MainAxisSize.min,
         children: [
-          const Icon(Icons.edit_outlined, size: 10, color: DetailColors.primary),
+          const Icon(
+            Icons.edit_outlined,
+            size: 10,
+            color: DetailColors.primary,
+          ),
           const SizedBox(width: 3),
           Text(
             text,

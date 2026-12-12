@@ -3,7 +3,6 @@ import 'package:material_ui/material_ui.dart';
 import '../../../backend/models/enums.dart';
 import '../../../core/theme/timeline_styles.dart';
 
-/// Clean editorial priority indicator (icon + label, no pastel pill box).
 class PriorityChip extends StatelessWidget {
   const PriorityChip(this.priority, {super.key});
   final Urgency priority;

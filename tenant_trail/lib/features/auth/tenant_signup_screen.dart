@@ -93,13 +93,10 @@ class _TenantSignupScreenState extends ConsumerState<TenantSignupScreen> {
   }
 
   void _showCodeHelp() {
-    final isMockMode = ref.read(appConfigProvider).isMock;
-    final helpText = isMockMode
-        ? 'Ask your landlord for the 6-digit invitation code for your rental unit.\n\n'
-              'Mock Mode tip: use demo code ${DemoAuthCredentials.validInviteCode} to join Unit 1C.'
-        : 'Ask your landlord for the 6-digit invitation '
-              'code for your rental unit. You will need this '
-              'code to join your unit on Tenant Trail.';
+    const helpText =
+        'Ask your landlord for the 6-digit invitation '
+        'code for your rental unit. You will need this '
+        'code to join your unit on Tenant Trail.';
 
     showDialog<void>(
       context: context,

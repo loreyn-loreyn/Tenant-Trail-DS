@@ -22,30 +22,28 @@ class LandlordShell extends StatefulWidget {
 class _LandlordShellState extends State<LandlordShell> {
   int _index = 0;
 
-  // Placeholder until the property service exists.
   Future<List<RentalProperty>> _loadProperties() async => const [];
 
-  /// The timeline sits in an IndexedStack, so it does not reload by itself.
   void _refreshTimeline() {
-    ProviderScope.containerOf(context, listen: false)
-        .read(timelineControllerProvider.notifier)
-        .refresh();
+    ProviderScope.containerOf(
+      context,
+      listen: false,
+    ).read(timelineControllerProvider.notifier).refresh();
   }
 
   void _openPendingRequests() {
     setState(() => _index = 1);
 
-    ProviderScope.containerOf(context, listen: false)
-        .read(timelineControllerProvider.notifier)
-        .setStatus(IssueStatus.reported);
+    ProviderScope.containerOf(
+      context,
+      listen: false,
+    ).read(timelineControllerProvider.notifier).setStatus(IssueStatus.reported);
   }
 
   Future<void> _openLogIssue() async {
     await Navigator.of(context).push(
       MaterialPageRoute(
-        builder: (_) => LandlordLogIssueScreen(
-          loadProperties: _loadProperties,
-        ),
+        builder: (_) => LandlordLogIssueScreen(loadProperties: _loadProperties),
       ),
     );
 

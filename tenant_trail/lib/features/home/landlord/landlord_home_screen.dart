@@ -23,8 +23,7 @@ class LandlordHomeScreen extends ConsumerStatefulWidget {
   final VoidCallback? onViewAllRequestsPressed;
 
   @override
-  ConsumerState<LandlordHomeScreen> createState() =>
-      _LandlordHomeScreenState();
+  ConsumerState<LandlordHomeScreen> createState() => _LandlordHomeScreenState();
 }
 
 class _LandlordHomeScreenState extends ConsumerState<LandlordHomeScreen> {
@@ -36,9 +35,7 @@ class _LandlordHomeScreenState extends ConsumerState<LandlordHomeScreen> {
 
     try {
       await ref.read(landlordHomeProvider.future);
-    } catch (_) {
-      // The provider's error state is displayed by the homepage.
-    }
+    } catch (_) {}
   }
 
   Future<void> _openAddUnit(BuildContext context, WidgetRef ref) async {
@@ -83,6 +80,7 @@ class _LandlordHomeScreenState extends ConsumerState<LandlordHomeScreen> {
       tenantName: tenantName,
       unitAndProperty: unitAndProperty,
       priority: issue.urgency.label,
+      urgency: issue.urgency,
       title: issue.title,
       description: issue.description,
       avatarInitials: _getInitials(tenantName),
@@ -195,10 +193,7 @@ class _LandlordHomeScreenState extends ConsumerState<LandlordHomeScreen> {
     } catch (_) {
       if (!mounted) return;
 
-      _showMessage(
-        context,
-        'Unable to update the request. Please try again.',
-      );
+      _showMessage(context, 'Unable to update the request. Please try again.');
     } finally {
       if (mounted) {
         setState(() {
@@ -278,8 +273,8 @@ class _LandlordHomeScreenState extends ConsumerState<LandlordHomeScreen> {
                                 uiUnit.openIssues == 0
                                     ? 'No open issues'
                                     : uiUnit.openIssues == 1
-                                        ? '1 open issue'
-                                        : '${uiUnit.openIssues} open issues',
+                                    ? '1 open issue'
+                                    : '${uiUnit.openIssues} open issues',
                                 style: TextStyle(
                                   fontSize: 12,
                                   fontWeight: FontWeight.w600,
@@ -406,7 +401,7 @@ class _LandlordHomeScreenState extends ConsumerState<LandlordHomeScreen> {
           onRefresh: () => _refresh(ref),
           child: SingleChildScrollView(
             physics: const AlwaysScrollableScrollPhysics(),
-            padding: const EdgeInsets.only(bottom: 28),
+            padding: const EdgeInsets.only(bottom: 96),
             child: homeData.when(
               loading: () => const Padding(
                 padding: EdgeInsets.symmetric(vertical: 100),
@@ -458,23 +453,25 @@ class _LandlordHomeScreenState extends ConsumerState<LandlordHomeScreen> {
       final tenancyStatus = managedUnit == null
           ? TenancyStatus.unknown
           : managedUnit.activeTenant != null
-              ? TenancyStatus.occupied
-              : managedUnit.pendingInvite != null
-                  ? TenancyStatus.pendingInvite
-                  : TenancyStatus.vacant;
+          ? TenancyStatus.occupied
+          : managedUnit.pendingInvite != null
+          ? TenancyStatus.pendingInvite
+          : TenancyStatus.vacant;
 
       return PropertyUnit(
         id: unit.id,
         name: nickname == null || nickname.isEmpty
             ? unit.unitNumber
             : '${unit.unitNumber} - $nickname',
+        unitNumber: unit.unitNumber,
+        nickname: nickname,
         address: unit.address,
         imagePath: 'assets/images/placeholder_residence.jpg',
         tenantCount: managedUnit == null
             ? null
             : managedUnit.activeTenant != null
-                ? 1
-                : 0,
+            ? 1
+            : 0,
         openIssues: data.openIssuesByUnit[unit.id] ?? 0,
         tenancyStatus: tenancyStatus,
       );
@@ -501,6 +498,8 @@ class _LandlordHomeScreenState extends ConsumerState<LandlordHomeScreen> {
       children: [
         LandlordHeaderSection(
           landlordName: data.landlordName,
+          landlordFullName: data.landlordFullName,
+          landlordAvatarUrl: data.landlordAvatarUrl,
           totalUnits: data.totalUnits,
           openIssues: data.openIssues,
           onAddUnitPressed: () => _openAddUnit(context, ref),
@@ -512,17 +511,15 @@ class _LandlordHomeScreenState extends ConsumerState<LandlordHomeScreen> {
           child: PendingRequestsSection(
             requests: pendingRequests,
             processingRequestIds: _processingRequestIds,
-            onViewAllPressed: widget.onViewAllRequestsPressed ?? () {
-              _showMessage(context, 'Unable to open pending requests.');
-            },
-            onApprove: (request) => _handleRequestAction(
-              request,
-              IssueStatus.acknowledged,
-            ),
-            onDecline: (request) => _handleRequestAction(
-              request,
-              IssueStatus.declined,
-            ),
+            onViewAllPressed:
+                widget.onViewAllRequestsPressed ??
+                () {
+                  _showMessage(context, 'Unable to open pending requests.');
+                },
+            onApprove: (request) =>
+                _handleRequestAction(request, IssueStatus.acknowledged),
+            onDecline: (request) =>
+                _handleRequestAction(request, IssueStatus.declined),
           ),
         ),
         const SizedBox(height: 28),

@@ -9,7 +9,6 @@ class NotesTab extends StatefulWidget {
 
   final List<IssueNote> notes;
 
-  /// Returns true when the note was saved, so the field is cleared only then.
   final Future<bool> Function(String text) onAdd;
 
   @override
@@ -137,8 +136,10 @@ class _NotesTabState extends State<NotesTab> {
                       color: DetailColors.tertiary,
                     ),
                     border: InputBorder.none,
-                    contentPadding:
-                        EdgeInsets.symmetric(horizontal: 20, vertical: 15),
+                    contentPadding: EdgeInsets.symmetric(
+                      horizontal: 20,
+                      vertical: 15,
+                    ),
                   ),
                 ),
               ),

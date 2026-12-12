@@ -9,8 +9,6 @@ import 'models/timeline_role.dart';
 import 'state/timeline_controller.dart';
 import 'widgets/timeline_list.dart';
 
-/// Tenant's Timeline: only the issues of the tenant's own unit, with 1-tap
-/// status filter pills.
 class TenantTimelineScreen extends ConsumerStatefulWidget {
   const TenantTimelineScreen({super.key, this.onIssueTap});
 
@@ -79,11 +77,11 @@ class _TenantTimelineScreenState extends ConsumerState<TenantTimelineScreen> {
                   borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
                 ),
                 child: ClipRRect(
-                  borderRadius:
-                      const BorderRadius.vertical(top: Radius.circular(28)),
+                  borderRadius: const BorderRadius.vertical(
+                    top: Radius.circular(28),
+                  ),
                   child: Column(
                     children: [
-                      // 1-tap horizontal status filter pills
                       SizedBox(
                         height: 62,
                         child: ListView.separated(

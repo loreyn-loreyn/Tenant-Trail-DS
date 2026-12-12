@@ -1,6 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 
-/// Unified colors for the Timeline feature, aligned with Issue Details & Log Issue.
 class TimelineColors {
   static const primary = Color(0xFF1F5634);
   static const primaryDark = Color(0xFF163B26);
@@ -12,14 +11,12 @@ class TimelineColors {
   static const card = Color(0xFFFFFFFF);
   static const line = Color(0xFFE2DFD5);
 
-  // Status
   static const reported = Color(0xFFB84A27);
   static const acknowledged = Color(0xFFB87A00);
   static const scheduled = Color(0xFF1F6E7A);
   static const inProgress = Color(0xFFC0561B);
   static const resolved = Color(0xFF1F5634);
 
-  // Priority
   static const low = Color(0xFF4F6B73);
   static const mid = Color(0xFFB87A00);
   static const high = Color(0xFFB84A27);

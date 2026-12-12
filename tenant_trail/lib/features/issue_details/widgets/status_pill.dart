@@ -2,8 +2,6 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../backend/models/enums.dart';
 
-/// High-contrast semantic status badge designed to pop clearly on both
-/// dark forest headers and warm-ivory sheets (WCAG AAA contrast for elders).
 class StatusPill extends StatelessWidget {
   const StatusPill(this.status, {super.key, this.onPhoto = false});
 
@@ -53,35 +51,35 @@ class StatusPill extends StatelessWidget {
   }
 
   static (Color bg, Color fg, Color dot) _palette(IssueStatus s) => switch (s) {
-        IssueStatus.reported => (
-            const Color(0xFFF6F5F0),
-            const Color(0xFF18221C),
-            const Color(0xFFB84A27),
-          ),
-        IssueStatus.acknowledged => (
-            const Color(0xFFF6F5F0),
-            const Color(0xFF18221C),
-            const Color(0xFFB87A00),
-          ),
-        IssueStatus.scheduled => (
-            const Color(0xFFF6F5F0),
-            const Color(0xFF18221C),
-            const Color(0xFF1F6E7A),
-          ),
-        IssueStatus.inProgress => (
-            const Color(0xFFF6F5F0),
-            const Color(0xFF18221C),
-            const Color(0xFFC0561B),
-          ),
-        IssueStatus.resolved => (
-            const Color(0xFFF6F5F0),
-            const Color(0xFF18221C),
-            const Color(0xFF1F5634),
-          ),
-        IssueStatus.declined => (
-            const Color(0xFFF6F5F0),
-            const Color(0xFF4E5D53),
-            const Color(0xFF7A877F),
-          ),
-      };
+    IssueStatus.reported => (
+      const Color(0xFFF6F5F0),
+      const Color(0xFF18221C),
+      const Color(0xFFB84A27),
+    ),
+    IssueStatus.acknowledged => (
+      const Color(0xFFF6F5F0),
+      const Color(0xFF18221C),
+      const Color(0xFFB87A00),
+    ),
+    IssueStatus.scheduled => (
+      const Color(0xFFF6F5F0),
+      const Color(0xFF18221C),
+      const Color(0xFF1F6E7A),
+    ),
+    IssueStatus.inProgress => (
+      const Color(0xFFF6F5F0),
+      const Color(0xFF18221C),
+      const Color(0xFFC0561B),
+    ),
+    IssueStatus.resolved => (
+      const Color(0xFFF6F5F0),
+      const Color(0xFF18221C),
+      const Color(0xFF1F5634),
+    ),
+    IssueStatus.declined => (
+      const Color(0xFFF6F5F0),
+      const Color(0xFF4E5D53),
+      const Color(0xFF7A877F),
+    ),
+  };
 }

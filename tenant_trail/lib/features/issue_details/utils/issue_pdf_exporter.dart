@@ -8,34 +8,31 @@ import '../../../backend/models/issue_detail_data.dart';
 import '../models/trail_step.dart';
 import 'detail_format.dart';
 
-/// Builds and shares a branded PDF maintenance record for a resolved issue.
 Future<void> exportIssuePdf(
   IssueDetailData data, {
   required String title,
   required String category,
 }) async {
-  final bytes = await _buildPdfBytes(
-    data,
-    title: title,
-    category: category,
+  final bytes = await _buildPdfBytes(data, title: title, category: category);
+  final safeTicket = data.issue.ticketNo.replaceAll(
+    RegExp(r'[^A-Za-z0-9_-]'),
+    '',
   );
-  final safeTicket = data.issue.ticketNo.replaceAll(RegExp(r'[^A-Za-z0-9_-]'), '');
   final filename = safeTicket.isNotEmpty
       ? 'TenantTrail_$safeTicket.pdf'
       : 'TenantTrail_Maintenance_Record.pdf';
   await Printing.sharePdf(bytes: bytes, filename: filename);
 }
 
-/// Replaces Unicode punctuation unsupported by PDF's built-in Helvetica font.
 String _pdfSafe(String text) => text
-    .replaceAll('\u2022', '|') // •
-    .replaceAll('\u00B7', '|') // ·
-    .replaceAll('\u2013', '-') // –
-    .replaceAll('\u2014', '-') // —
-    .replaceAll('\u2018', "'") // ‘
-    .replaceAll('\u2019', "'") // ’
-    .replaceAll('\u201C', '"') // “
-    .replaceAll('\u201D', '"') // ”
+    .replaceAll('\u2022', '|')
+    .replaceAll('\u00B7', '|')
+    .replaceAll('\u2013', '-')
+    .replaceAll('\u2014', '-')
+    .replaceAll('\u2018', "'")
+    .replaceAll('\u2019', "'")
+    .replaceAll('\u201C', '"')
+    .replaceAll('\u201D', '"')
     .replaceAll(RegExp(r'[^\x20-\x7E\n]'), '');
 
 Future<Uint8List> _buildPdfBytes(
@@ -78,7 +75,6 @@ Future<Uint8List> _buildPdfBytes(
         ),
       ),
       build: (ctx) => [
-        // Branded Header Banner
         pw.Container(
           width: double.infinity,
           padding: const pw.EdgeInsets.all(20),
@@ -138,7 +134,6 @@ Future<Uint8List> _buildPdfBytes(
         ),
         pw.SizedBox(height: 16),
 
-        // 3-Column Summary Strip
         pw.Container(
           padding: const pw.EdgeInsets.symmetric(horizontal: 16, vertical: 12),
           decoration: pw.BoxDecoration(
@@ -161,7 +156,6 @@ Future<Uint8List> _buildPdfBytes(
         ),
         pw.SizedBox(height: 18),
 
-        // Description
         _sectionHeading('Description', forest),
         pw.SizedBox(height: 6),
         pw.Text(
@@ -169,7 +163,6 @@ Future<Uint8List> _buildPdfBytes(
           style: const pw.TextStyle(fontSize: 11.5, lineSpacing: 4, color: ink),
         ),
 
-        // Schedule
         if (data.schedule != null) ...[
           pw.SizedBox(height: 18),
           _sectionHeading('Repair Schedule', forest),
@@ -196,7 +189,6 @@ Future<Uint8List> _buildPdfBytes(
           ),
         ],
 
-        // History Trail
         if (steps.isNotEmpty) ...[
           pw.SizedBox(height: 18),
           _sectionHeading('Resolution History', forest),
@@ -244,7 +236,6 @@ Future<Uint8List> _buildPdfBytes(
             ),
         ],
 
-        // Notes
         if (data.notes.isNotEmpty) ...[
           pw.SizedBox(height: 18),
           _sectionHeading('Conversation Notes', forest),
@@ -312,10 +303,7 @@ pw.Widget _summaryItem(
     child: pw.Column(
       crossAxisAlignment: pw.CrossAxisAlignment.start,
       children: [
-        pw.Text(
-          label,
-          style: pw.TextStyle(fontSize: 9.5, color: muted),
-        ),
+        pw.Text(label, style: pw.TextStyle(fontSize: 9.5, color: muted)),
         pw.SizedBox(height: 3),
         pw.Text(
           value,

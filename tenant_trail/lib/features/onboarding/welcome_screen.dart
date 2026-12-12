@@ -693,8 +693,6 @@ class _GetStartedButtonState extends State<_GetStartedButton> {
 }
 
 class _OnboardingToAuthRoute extends PageRoute<void> {
-  CurvedAnimation? _curvedAnimation;
-
   @override
   Color? get barrierColor => null;
 
@@ -705,27 +703,10 @@ class _OnboardingToAuthRoute extends PageRoute<void> {
   bool get maintainState => true;
 
   @override
-  Duration get transitionDuration => const Duration(milliseconds: 780);
+  Duration get transitionDuration => const Duration(milliseconds: 1100);
 
   @override
-  Duration get reverseTransitionDuration => const Duration(milliseconds: 520);
-
-  @override
-  Animation<double> createAnimation() {
-    _curvedAnimation?.dispose();
-    _curvedAnimation = CurvedAnimation(
-      parent: super.createAnimation(),
-      curve: const Interval(0.08, 1.0, curve: Curves.easeInOutCubic),
-      reverseCurve: Curves.easeInOutCubic,
-    );
-    return _curvedAnimation!;
-  }
-
-  @override
-  void dispose() {
-    _curvedAnimation?.dispose();
-    super.dispose();
-  }
+  Duration get reverseTransitionDuration => const Duration(milliseconds: 750);
 
   @override
   Widget buildPage(
@@ -743,6 +724,9 @@ class _OnboardingToAuthRoute extends PageRoute<void> {
     Animation<double> secondaryAnimation,
     Widget child,
   ) {
-    return FadeTransition(opacity: animation, child: child);
+    return FadeTransition(
+      opacity: animation.drive(CurveTween(curve: Curves.easeInOutCubic)),
+      child: child,
+    );
   }
 }

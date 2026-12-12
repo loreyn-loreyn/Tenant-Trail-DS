@@ -15,10 +15,7 @@ import 'widgets/residence_card.dart';
 import 'widgets/issue_statistics.dart';
 
 class TenantHomeScreen extends ConsumerWidget {
-  const TenantHomeScreen({
-    super.key,
-    this.onViewAllActivityPressed,
-  });
+  const TenantHomeScreen({super.key, this.onViewAllActivityPressed});
 
   final VoidCallback? onViewAllActivityPressed;
 
@@ -36,9 +33,7 @@ class TenantHomeScreen extends ConsumerWidget {
 
             try {
               await ref.read(tenantHomeProvider.future);
-            } catch (_) {
-              // The provider's error state is displayed by the homepage.
-            }
+            } catch (_) {}
           },
           child: SingleChildScrollView(
             physics: const AlwaysScrollableScrollPhysics(),
@@ -70,10 +65,7 @@ class TenantHomeScreen extends ConsumerWidget {
                   ),
                 ),
                 Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 20,
-                    vertical: 32,
-                  ),
+                  padding: const EdgeInsets.fromLTRB(20, 24, 20, 96),
                   child: homeData.when(
                     loading: () => const Center(
                       child: Padding(
@@ -126,6 +118,7 @@ class TenantHomeScreen extends ConsumerWidget {
     final detailsFuture = ref
         .read(profileRepositoryProvider)
         .getTenantUnitDetails();
+
     final nickname = unit.nickname?.trim() ?? '';
 
     await showModalBottomSheet<void>(
@@ -142,10 +135,12 @@ class TenantHomeScreen extends ConsumerWidget {
               future: detailsFuture,
               builder: (context, snapshot) {
                 final landlord = snapshot.data?.landlord;
+
                 final landlordName =
                     (landlord?.fullName.trim().isNotEmpty ?? false)
                     ? landlord!.fullName.trim()
                     : 'Landlord';
+
                 final landlordEmail = landlord?.email.trim() ?? '';
 
                 return Column(
@@ -174,7 +169,7 @@ class TenantHomeScreen extends ConsumerWidget {
                             children: [
                               Text(
                                 nickname.isEmpty
-                                    ? 'Unit ${unit.unitNumber}'
+                                    ? unit.unitNumber
                                     : '${unit.unitNumber} - $nickname',
                                 style: const TextStyle(
                                   fontFamily: 'Manrope',
@@ -207,7 +202,8 @@ class TenantHomeScreen extends ConsumerWidget {
                     _detailRow(
                       Icons.assignment_outlined,
                       'Issues',
-                      '${data.openCount} open • ${data.resolvedCount} resolved',
+                      '${data.openCount} open • '
+                          '${data.resolvedCount} resolved',
                     ),
                     const Divider(height: 22, color: Color(0xFFEAECE9)),
                     if (snapshot.connectionState == ConnectionState.waiting)
@@ -287,8 +283,8 @@ class TenantHomeScreen extends ConsumerWidget {
           style: TextStyle(
             fontFamily: 'Manrope',
             fontWeight: FontWeight.w600,
-            fontSize: 24,
-            letterSpacing: 0.22,
+            fontSize: 18,
+            letterSpacing: 0.2,
             color: Color(0xFF615E56),
           ),
         ),
@@ -298,18 +294,17 @@ class TenantHomeScreen extends ConsumerWidget {
           style: const TextStyle(
             fontFamily: 'Manrope',
             fontWeight: FontWeight.w800,
-            fontSize: 40,
-            color: Colors.black,
+            fontSize: 32,
+            height: 1.2,
+            color: Color(0xFF236138),
           ),
         ),
         const SizedBox(height: 24),
 
-        // Current residence
         if (unit != null)
           ResidenceCard(
-            unitName: nickname.isEmpty
-                ? 'Unit ${unit.unitNumber}'
-                : '${unit.unitNumber} - $nickname',
+            unitName: unit.unitNumber,
+            propertyName: nickname,
             address: unit.address,
             onTap: () => _showResidenceDetails(context, ref, data, unit),
           )
@@ -321,7 +316,6 @@ class TenantHomeScreen extends ConsumerWidget {
 
         const SizedBox(height: 20),
 
-        // Issue statistics
         IssueStatistics(
           resolvedCount: data.resolvedCount,
           openCount: data.openCount,
@@ -329,27 +323,26 @@ class TenantHomeScreen extends ConsumerWidget {
 
         const SizedBox(height: 28),
 
-        // Recent activity
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            const Text(
-              'Recent Activity',
-              style: TextStyle(
-                fontFamily: 'Manrope',
-                fontWeight: FontWeight.w800,
-                fontSize: 22,
-                color: Colors.black,
+            const Expanded(
+              child: Text(
+                'Recent Activity',
+                style: TextStyle(
+                  fontFamily: 'Manrope',
+                  fontWeight: FontWeight.w800,
+                  fontSize: 22,
+                  color: Color(0xFF236138),
+                ),
               ),
             ),
+            const SizedBox(width: 8),
             TextButton(
               onPressed: onViewAllActivityPressed,
               style: TextButton.styleFrom(
                 foregroundColor: const Color(0xFF236138),
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 6,
-                  vertical: 4,
-                ),
+                padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
                 minimumSize: Size.zero,
                 tapTargetSize: MaterialTapTargetSize.shrinkWrap,
               ),
@@ -413,6 +406,47 @@ class TenantHomeScreen extends ConsumerWidget {
     );
   }
 
+  String _formatActivityDate(DateTime timestamp) {
+    const months = [
+      'Jan',
+      'Feb',
+      'Mar',
+      'Apr',
+      'May',
+      'Jun',
+      'Jul',
+      'Aug',
+      'Sep',
+      'Oct',
+      'Nov',
+      'Dec',
+    ];
+
+    final date = timestamp.toLocal();
+    final now = DateTime.now();
+
+    final isToday =
+        date.year == now.year && date.month == now.month && date.day == now.day;
+
+    final hour = date.hour % 12 == 0 ? 12 : date.hour % 12;
+    final minute = date.minute.toString().padLeft(2, '0');
+    final period = date.hour >= 12 ? 'PM' : 'AM';
+
+    final timeLabel = '$hour:$minute $period';
+
+    if (isToday) {
+      return 'Today, $timeLabel';
+    }
+
+    final month = months[date.month - 1];
+
+    if (date.year == now.year) {
+      return '$month ${date.day}, $timeLabel';
+    }
+
+    return '$month ${date.day}, ${date.year}, $timeLabel';
+  }
+
   Widget _buildActivityCard(
     BuildContext context,
     WidgetRef ref,
@@ -423,23 +457,7 @@ class TenantHomeScreen extends ConsumerWidget {
     const brandGreen = Color(0xFF236138);
     const issueOrange = Color(0xFFC85A28);
 
-    final date = issue.updatedAt.toLocal();
-    final now = DateTime.now();
-
-    final isToday =
-        date.year == now.year &&
-        date.month == now.month &&
-        date.day == now.day;
-
-    final hour = date.hour % 12 == 0 ? 12 : date.hour % 12;
-    final minute = date.minute.toString().padLeft(2, '0');
-    final period = date.hour >= 12 ? 'PM' : 'AM';
-
-    final timeLabel = '$hour:$minute $period';
-
-    final dateLabel = isToday
-        ? 'Today, $timeLabel'
-        : '${date.month}/${date.day}/${date.year}, $timeLabel';
+    final dateLabel = _formatActivityDate(issue.updatedAt);
 
     final Color statusColor;
 
@@ -467,20 +485,28 @@ class TenantHomeScreen extends ConsumerWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
-          // Vertical timeline indicator
           SizedBox(
             width: 24,
             child: Stack(
               alignment: Alignment.topCenter,
               children: [
+                if (!isFirst)
+                  Positioned(
+                    top: 0,
+                    height: 14,
+                    child: Container(
+                      width: 2,
+                      color: brandGreen.withValues(alpha: 0.22),
+                    ),
+                  ),
+
                 if (!isLast)
                   Positioned(
                     top: 14,
                     bottom: 0,
                     child: Container(
                       width: 2,
-                      color: const Color(0xFF236138)
-                          .withValues(alpha: 0.18),
+                      color: brandGreen.withValues(alpha: 0.22),
                     ),
                   ),
 
@@ -490,15 +516,19 @@ class TenantHomeScreen extends ConsumerWidget {
                     width: 15,
                     height: 15,
                     decoration: BoxDecoration(
-                      color: isFirst
+                      color: issue.status == IssueStatus.reported
                           ? const Color(0xFFFDF9F5)
                           : statusColor,
                       shape: BoxShape.circle,
-                      border: Border.all(
-                        color: statusColor,
-                        width: 2,
-                      ),
+                      border: Border.all(color: statusColor, width: 2),
                     ),
+                    child: issue.status == IssueStatus.resolved
+                        ? const Icon(
+                            Icons.check_rounded,
+                            size: 10,
+                            color: Colors.white,
+                          )
+                        : null,
                   ),
                 ),
               ],
@@ -507,17 +537,15 @@ class TenantHomeScreen extends ConsumerWidget {
 
           const SizedBox(width: 10),
 
-          // Activity card
           Expanded(
             child: Padding(
-              padding: EdgeInsets.only(
-                bottom: isLast ? 0 : 16,
-              ),
+              padding: EdgeInsets.only(bottom: isLast ? 0 : 16),
               child: Material(
                 color: Colors.white.withValues(alpha: 0.65),
-                borderRadius: BorderRadius.circular(14),
+                borderRadius: BorderRadius.circular(16),
+                clipBehavior: Clip.antiAlias,
                 child: InkWell(
-                  borderRadius: BorderRadius.circular(14),
+                  borderRadius: BorderRadius.circular(16),
                   onTap: () async {
                     await openIssueDetails(
                       context: context,
@@ -529,16 +557,18 @@ class TenantHomeScreen extends ConsumerWidget {
 
                     ref.invalidate(tenantHomeProvider);
                   },
-                  child: Padding(
-                    padding: const EdgeInsets.all(14),
+                  child: Container(
+                    decoration: BoxDecoration(
+                      border: Border(
+                        left: BorderSide(color: statusColor, width: 3),
+                      ),
+                    ),
+                    padding: const EdgeInsets.fromLTRB(11, 14, 14, 14),
                     child: Column(
-                      crossAxisAlignment:
-                          CrossAxisAlignment.start,
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        // Issue title and status
                         Row(
-                          crossAxisAlignment:
-                              CrossAxisAlignment.start,
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Expanded(
                               child: Text(
@@ -557,24 +587,20 @@ class TenantHomeScreen extends ConsumerWidget {
                             const SizedBox(width: 8),
 
                             Container(
-                              padding:
-                                  const EdgeInsets.symmetric(
+                              padding: const EdgeInsets.symmetric(
                                 horizontal: 8,
                                 vertical: 4,
                               ),
                               decoration: BoxDecoration(
-                                color: statusColor.withValues(
-                                  alpha: 0.10,
-                                ),
-                                borderRadius:
-                                    BorderRadius.circular(6),
+                                color: statusColor.withValues(alpha: 0.10),
+                                borderRadius: BorderRadius.circular(8),
                               ),
                               child: Text(
                                 issue.status.label,
                                 style: TextStyle(
                                   fontFamily: 'Manrope',
                                   fontSize: 10,
-                                  fontWeight: FontWeight.w600,
+                                  fontWeight: FontWeight.w700,
                                   color: statusColor,
                                 ),
                               ),
@@ -582,10 +608,8 @@ class TenantHomeScreen extends ConsumerWidget {
                           ],
                         ),
 
-                        // Issue description
                         if (issue.description.trim().isNotEmpty) ...[
                           const SizedBox(height: 6),
-
                           Text(
                             issue.description,
                             maxLines: 2,
@@ -601,13 +625,12 @@ class TenantHomeScreen extends ConsumerWidget {
 
                         const SizedBox(height: 10),
 
-                        // Last updated date and time
                         Text(
                           dateLabel,
-                          style: TextStyle(
+                          style: const TextStyle(
                             fontFamily: 'Manrope',
-                            fontSize: 10,
-                            color: Colors.grey.shade600,
+                            fontSize: 11,
+                            color: Color(0xFF615E56),
                           ),
                         ),
                       ],

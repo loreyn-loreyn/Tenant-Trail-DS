@@ -1,4 +1,7 @@
+import 'dart:io';
+
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../backend/models/backend_exception.dart';
@@ -65,6 +68,131 @@ class _TenantProfileScreenState extends ConsumerState<TenantProfileScreen> {
     if (!mounted) return;
     ScaffoldMessenger.of(context)
         .showSnackBar(SnackBar(content: Text(message)));
+  }
+
+  String _initialsFor(String name) {
+    final parts = name.trim().split(RegExp(r'\s+'));
+    if (parts.isEmpty || parts.first.isEmpty) return 'T';
+    if (parts.length == 1) return parts.first[0].toUpperCase();
+    return '${parts.first[0]}${parts.last[0]}'.toUpperCase();
+  }
+
+  ImageProvider? get _avatarImage {
+    final path = _profile?.avatarUrl?.trim();
+    if (path == null || path.isEmpty) return null;
+    if (path.startsWith('http://') || path.startsWith('https://')) {
+      return NetworkImage(path);
+    }
+    final file = File(path);
+    if (file.existsSync()) {
+      return FileImage(file);
+    }
+    return null;
+  }
+
+  Future<void> _pickAvatar() async {
+    final picker = ImagePicker();
+    final picked = await picker.pickImage(
+      source: ImageSource.gallery,
+      maxWidth: 800,
+      imageQuality: 85,
+    );
+    if (picked == null || !mounted) return;
+    try {
+      final updated = await ref
+          .read(profileRepositoryProvider)
+          .updateProfile(avatarUrl: picked.path);
+      if (!mounted) return;
+      setState(() => _profile = updated);
+      ref.invalidate(currentUserProfileProvider);
+      _showSnack('Profile photo updated.');
+    } on BackendException catch (e) {
+      _showSnack(e.message);
+    }
+  }
+
+  void _openEditProfileSheet() {
+    final nameController = TextEditingController(
+      text: _profile?.fullName ?? '',
+    );
+
+    showModalBottomSheet<void>(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.white,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(22)),
+      ),
+      builder: (sheetContext) {
+        return Padding(
+          padding: EdgeInsets.fromLTRB(
+            20,
+            20,
+            20,
+            MediaQuery.of(sheetContext).viewInsets.bottom + 24,
+          ),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              const Text(
+                'Edit Profile',
+                style: TextStyle(
+                  fontSize: 18,
+                  fontWeight: FontWeight.w700,
+                  color: Color(0xFF1E293B),
+                ),
+              ),
+              const SizedBox(height: 16),
+              TextField(
+                controller: nameController,
+                textCapitalization: TextCapitalization.words,
+                decoration: InputDecoration(
+                  labelText: 'Full Name',
+                  border: OutlineInputBorder(
+                    borderRadius: BorderRadius.circular(12),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 18),
+              SizedBox(
+                width: double.infinity,
+                height: 48,
+                child: ElevatedButton(
+                  onPressed: () async {
+                    final newName = nameController.text.trim();
+                    Navigator.pop(sheetContext);
+                    if (newName.isEmpty) return;
+                    try {
+                      final updated = await ref
+                          .read(profileRepositoryProvider)
+                          .updateProfile(fullName: newName);
+                      if (!mounted) return;
+                      setState(() => _profile = updated);
+                      ref.invalidate(currentUserProfileProvider);
+                      _showSnack('Profile updated.');
+                    } on BackendException catch (e) {
+                      _showSnack(e.message);
+                    }
+                  },
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: _brandGreen,
+                    foregroundColor: Colors.white,
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                  ),
+                  child: const Text(
+                    'Save Profile',
+                    style: TextStyle(fontWeight: FontWeight.w600),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+    );
   }
 
   Future<void> _togglePush(bool v) async {
@@ -146,7 +274,8 @@ class _TenantProfileScreenState extends ConsumerState<TenantProfileScreen> {
   Widget build(BuildContext context) {
     final tenantName = (_profile?.fullName.isNotEmpty ?? false)
         ? _profile!.fullName
-        : 'Mark Torres';
+        : 'Tenant';
+    final tenantEmail = _profile?.email ?? '';
     final unitText = _unitDetails?.unit.unitNumber ?? 'No Active Unit';
     final addressText = _unitDetails?.unit.address ?? 'Not assigned';
     final landlordName = (_unitDetails?.landlord.fullName.isNotEmpty ?? false)
@@ -197,7 +326,7 @@ class _TenantProfileScreenState extends ConsumerState<TenantProfileScreen> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            _headerCard(tenantName),
+                            _headerCard(tenantName, tenantEmail),
                             const SizedBox(height: 22),
                             const Text(
                               'My Unit',
@@ -230,7 +359,7 @@ class _TenantProfileScreenState extends ConsumerState<TenantProfileScreen> {
                             const SizedBox(height: 14),
                             Center(
                               child: Text(
-                                'Tenant Trail v2.4.0',
+                                'Tenant Trail • Tenant Portal',
                                 style: TextStyle(
                                   fontSize: 11,
                                   color: Colors.grey.shade500,
@@ -273,36 +402,48 @@ class _TenantProfileScreenState extends ConsumerState<TenantProfileScreen> {
       color: Colors.white.withValues(alpha: 0.85),
       padding: const EdgeInsets.fromLTRB(20, 10, 12, 10),
       child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Container(
-            width: 34,
-            height: 34,
-            padding: const EdgeInsets.all(6),
-            decoration: BoxDecoration(
-              color: const Color(0xFFEAF3ED),
-              borderRadius: BorderRadius.circular(9),
-            ),
-            child: Image.asset(
-              'assets/images/app_icon.png',
-              fit: BoxFit.contain,
-            ),
+          Row(
+            children: [
+              Container(
+                width: 34,
+                height: 34,
+                padding: const EdgeInsets.all(6),
+                decoration: BoxDecoration(
+                  color: const Color(0xFFEAF3ED),
+                  borderRadius: BorderRadius.circular(9),
+                ),
+                child: Image.asset(
+                  'assets/images/app_icon.png',
+                  fit: BoxFit.contain,
+                ),
+              ),
+              const SizedBox(width: 10),
+              const Text(
+                'Tenant Trail',
+                style: TextStyle(
+                  fontSize: 17,
+                  fontWeight: FontWeight.w600,
+                  color: _brandGreen,
+                  letterSpacing: -0.3,
+                ),
+              ),
+            ],
           ),
-          const SizedBox(width: 10),
-          const Text(
-            'Tenant Trail',
-            style: TextStyle(
-              fontSize: 17,
-              fontWeight: FontWeight.w600,
-              color: _brandGreen,
-              letterSpacing: -0.3,
-            ),
+          IconButton(
+            tooltip: 'Edit Profile',
+            onPressed: _openEditProfileSheet,
+            icon: const Icon(Icons.more_vert_rounded, color: Color(0xFF1E293B)),
           ),
         ],
       ),
     );
   }
 
-  Widget _headerCard(String tenantName) {
+  Widget _headerCard(String tenantName, String tenantEmail) {
+    final imageProvider = _avatarImage;
+
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(20),
@@ -319,10 +460,46 @@ class _TenantProfileScreenState extends ConsumerState<TenantProfileScreen> {
       ),
       child: Column(
         children: [
-          const CircleAvatar(
-            radius: 44,
-            backgroundColor: Color(0xFFEAF3ED),
-            backgroundImage: AssetImage('assets/branding/avatar.jpg'),
+          GestureDetector(
+            onTap: _pickAvatar,
+            child: Stack(
+              clipBehavior: Clip.none,
+              children: [
+                CircleAvatar(
+                  radius: 44,
+                  backgroundColor: const Color(0xFFEAF3ED),
+                  backgroundImage: imageProvider,
+                  child: imageProvider == null
+                      ? Text(
+                          _initialsFor(tenantName),
+                          style: const TextStyle(
+                            fontSize: 28,
+                            fontWeight: FontWeight.w700,
+                            color: _brandGreen,
+                          ),
+                        )
+                      : null,
+                ),
+                Positioned(
+                  right: -2,
+                  bottom: -2,
+                  child: Container(
+                    width: 28,
+                    height: 28,
+                    decoration: BoxDecoration(
+                      color: _brandGreen,
+                      shape: BoxShape.circle,
+                      border: Border.all(color: Colors.white, width: 2.2),
+                    ),
+                    child: const Icon(
+                      Icons.camera_alt_rounded,
+                      size: 14,
+                      color: Colors.white,
+                    ),
+                  ),
+                ),
+              ],
+            ),
           ),
           const SizedBox(height: 12),
           Text(
@@ -350,6 +527,13 @@ class _TenantProfileScreenState extends ConsumerState<TenantProfileScreen> {
               ),
             ),
           ),
+          if (tenantEmail.isNotEmpty) ...[
+            const SizedBox(height: 8),
+            Text(
+              tenantEmail,
+              style: TextStyle(fontSize: 12.5, color: Colors.grey.shade600),
+            ),
+          ],
         ],
       ),
     );

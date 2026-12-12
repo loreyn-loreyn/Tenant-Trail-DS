@@ -7,6 +7,8 @@ enum TenancyStatus { occupied, pendingInvite, vacant, unknown }
 class PropertyUnit {
   final String id;
   final String name;
+  final String? unitNumber;
+  final String? nickname;
   final String address;
   final String imagePath;
   final int? tenantCount;
@@ -16,6 +18,8 @@ class PropertyUnit {
   const PropertyUnit({
     required this.id,
     required this.name,
+    this.unitNumber,
+    this.nickname,
     required this.address,
     required this.imagePath,
     required this.tenantCount,
@@ -38,6 +42,7 @@ class MyUnitsSection extends StatelessWidget {
     this.isFiltered = false,
   });
 
+  static const Color _brandGreen = Color(0xFF236138);
   static const Color _darkText = Color(0xFF1E293B);
 
   @override
@@ -48,21 +53,27 @@ class MyUnitsSection extends StatelessWidget {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
-            const Text(
-              'My Units',
-              style: TextStyle(
-                fontSize: 19,
-                fontWeight: FontWeight.w700,
-                color: _darkText,
+            const Expanded(
+              child: Text(
+                'My Units',
+                style: TextStyle(
+                  fontFamily: 'Manrope',
+                  fontSize: 22,
+                  fontWeight: FontWeight.w800,
+                  color: _brandGreen,
+                ),
               ),
             ),
             IconButton(
               onPressed: onFilterPressed,
+              style: IconButton.styleFrom(
+                backgroundColor: isFiltered
+                    ? _brandGreen.withValues(alpha: 0.12)
+                    : Colors.transparent,
+              ),
               icon: Icon(
                 Icons.filter_list_rounded,
-                color: isFiltered
-                    ? const Color(0xFF236138)
-                    : _darkText,
+                color: isFiltered ? _brandGreen : _darkText,
                 size: 22,
               ),
               tooltip: 'Filter units',
@@ -85,16 +96,18 @@ class MyUnitsSection extends StatelessWidget {
                 isFiltered
                     ? 'No units match the selected filter.'
                     : 'No units added yet.',
+                textAlign: TextAlign.center,
                 style: const TextStyle(
+                  fontFamily: 'Manrope',
                   fontSize: 14,
-                  color: _darkText,
+                  color: Color(0xFF615E56),
                 ),
               ),
             ),
           )
         else
           SizedBox(
-            height: 266,
+            height: 255,
             child: ListView.separated(
               scrollDirection: Axis.horizontal,
               itemCount: units.length,
@@ -102,10 +115,7 @@ class MyUnitsSection extends StatelessWidget {
               itemBuilder: (context, index) {
                 final unit = units[index];
 
-                return _UnitCard(
-                  unit: unit,
-                  onTap: () => onUnitPressed(unit),
-                );
+                return _UnitCard(unit: unit, onTap: () => onUnitPressed(unit));
               },
             ),
           ),
@@ -118,10 +128,7 @@ class _UnitCard extends StatelessWidget {
   final PropertyUnit unit;
   final VoidCallback onTap;
 
-  const _UnitCard({
-    required this.unit,
-    required this.onTap,
-  });
+  const _UnitCard({required this.unit, required this.onTap});
 
   static const Color _darkText = Color(0xFF1E293B);
   static const Color _brandGreen = Color(0xFF236138);
@@ -148,131 +155,279 @@ class _UnitCard extends StatelessWidget {
         return _issueOrange;
       case TenancyStatus.vacant:
       case TenancyStatus.unknown:
-        return Colors.grey.shade600;
+        return const Color(0xFF615E56);
     }
+  }
+
+  IconData get _tenancyIcon {
+    switch (unit.tenancyStatus) {
+      case TenancyStatus.occupied:
+        return Icons.check_circle_outline_rounded;
+      case TenancyStatus.pendingInvite:
+        return Icons.schedule_rounded;
+      case TenancyStatus.vacant:
+        return Icons.person_off_outlined;
+      case TenancyStatus.unknown:
+        return Icons.info_outline_rounded;
+    }
+  }
+
+  String get _tenantLabel {
+    final count = unit.tenantCount;
+
+    if (count == null) {
+      return 'Tenant count unavailable';
+    }
+
+    return count == 1 ? '1 Tenant' : '$count Tenants';
+  }
+
+  String get _issueLabel {
+    if (unit.openIssues == 0) {
+      return 'No Open Issues';
+    }
+
+    return unit.openIssues == 1
+        ? '1 Open Issue'
+        : '${unit.openIssues} Open Issues';
   }
 
   @override
   Widget build(BuildContext context) {
+    final nickname = unit.nickname?.trim() ?? '';
+
+    final issueColor = unit.openIssues > 0 ? _issueOrange : _brandGreen;
+
     return SizedBox(
-      width: 220,
-      child: InkWell(
-        onTap: onTap,
-        borderRadius: BorderRadius.circular(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            ClipRRect(
-              borderRadius: BorderRadius.circular(14),
-              child: Image.asset(
-                unit.imagePath,
-                width: 220,
-                height: 130,
-                fit: BoxFit.cover,
-                errorBuilder: (_, _, _) {
-                  return Container(
-                    width: 220,
-                    height: 130,
-                    color: const Color(0xFFE8F1EC),
-                    child: const Icon(
-                      Icons.apartment_rounded,
-                      size: 50,
+      width: 240,
+      child: Material(
+        color: Colors.white.withValues(alpha: 0.85),
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(18),
+          side: const BorderSide(color: Color(0xFFE5EBE4)),
+        ),
+        clipBehavior: Clip.antiAlias,
+        child: InkWell(
+          onTap: onTap,
+          borderRadius: BorderRadius.circular(18),
+          child: Padding(
+            padding: const EdgeInsets.all(10),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(12),
+                  child: SizedBox(
+                    width: double.infinity,
+                    height: 120,
+                    child: Stack(
+                      fit: StackFit.expand,
+                      children: [
+                        Image.asset(
+                          unit.imagePath,
+                          fit: BoxFit.cover,
+                          errorBuilder: (_, _, _) {
+                            return Container(
+                              color: const Color(0xFFE8F1EC),
+                              child: const Icon(
+                                Icons.apartment_rounded,
+                                size: 50,
+                                color: _brandGreen,
+                              ),
+                            );
+                          },
+                        ),
+
+                        const DecoratedBox(
+                          decoration: BoxDecoration(
+                            gradient: LinearGradient(
+                              begin: Alignment.bottomCenter,
+                              end: Alignment.topCenter,
+                              colors: [Color(0x44000000), Colors.transparent],
+                            ),
+                          ),
+                        ),
+
+                        Positioned(
+                          left: 8,
+                          bottom: 8,
+                          right: 8,
+                          child: Align(
+                            alignment: Alignment.centerLeft,
+                            child: Container(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 9,
+                                vertical: 5,
+                              ),
+                              decoration: BoxDecoration(
+                                color: Color.alphaBlend(
+                                  _tenancyColor.withValues(alpha: 0.10),
+                                  Colors.white,
+                                ),
+                                borderRadius: BorderRadius.circular(20),
+                              ),
+                              child: Row(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Icon(
+                                    _tenancyIcon,
+                                    size: 13,
+                                    color: _tenancyColor,
+                                  ),
+                                  const SizedBox(width: 5),
+                                  Flexible(
+                                    child: Text(
+                                      _tenancyLabel,
+                                      maxLines: 1,
+                                      overflow: TextOverflow.ellipsis,
+                                      style: TextStyle(
+                                        fontFamily: 'Manrope',
+                                        fontSize: 11,
+                                        fontWeight: FontWeight.w700,
+                                        color: _tenancyColor,
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+
+                const SizedBox(height: 10),
+
+                Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        unit.unitNumber ?? unit.name,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          fontFamily: 'Manrope',
+                          fontSize: 17,
+                          fontWeight: FontWeight.w800,
+                          color: _brandGreen,
+                        ),
+                      ),
+                    ),
+                    const Icon(
+                      Icons.chevron_right_rounded,
+                      size: 20,
                       color: _brandGreen,
                     ),
-                  );
-                },
-              ),
-            ),
-
-            const SizedBox(height: 10),
-
-            Text(
-              unit.name,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: const TextStyle(
-                fontSize: 15,
-                fontWeight: FontWeight.w700,
-                color: _darkText,
-              ),
-            ),
-
-            const SizedBox(height: 3),
-
-            Text(
-              unit.address,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-              style: TextStyle(
-                fontSize: 12,
-                color: Colors.grey.shade600,
-              ),
-            ),
-
-            const SizedBox(height: 14),
-
-            Row(
-              children: [
-                const Icon(
-                  Icons.people_alt_outlined,
-                  size: 16,
-                  color: _brandGreen,
+                  ],
                 ),
-                const SizedBox(width: 4),
-                Text(
-                  unit.tenantCount?.toString() ?? '—',
-                  style: const TextStyle(
-                    fontSize: 12,
-                    fontWeight: FontWeight.w600,
-                    color: _darkText,
+
+                if (nickname.isNotEmpty) ...[
+                  const SizedBox(height: 2),
+                  Text(
+                    nickname,
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                    style: const TextStyle(
+                      fontFamily: 'Manrope',
+                      fontSize: 13,
+                      fontWeight: FontWeight.w600,
+                      color: _darkText,
+                    ),
                   ),
+                ],
+
+                const SizedBox(height: 5),
+
+                Row(
+                  children: [
+                    const Icon(
+                      Icons.location_on_outlined,
+                      size: 14,
+                      color: Color(0xFF615E56),
+                    ),
+                    const SizedBox(width: 4),
+                    Expanded(
+                      child: Text(
+                        unit.address,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: const TextStyle(
+                          fontFamily: 'Manrope',
+                          fontSize: 12,
+                          color: Color(0xFF615E56),
+                        ),
+                      ),
+                    ),
+                  ],
                 ),
 
                 const Spacer(),
 
-                if (unit.openIssues > 0) ...[
-                  Container(
-                    width: 6,
-                    height: 6,
-                    decoration: const BoxDecoration(
-                      color: _issueOrange,
-                      shape: BoxShape.circle,
+                const Divider(height: 18, color: Color(0xFFEAECE9)),
+
+                Row(
+                  children: [
+                    Expanded(
+                      child: Row(
+                        children: [
+                          const Icon(
+                            Icons.people_alt_outlined,
+                            size: 15,
+                            color: _brandGreen,
+                          ),
+                          const SizedBox(width: 4),
+                          Flexible(
+                            child: Text(
+                              _tenantLabel,
+                              maxLines: 2,
+                              style: const TextStyle(
+                                fontFamily: 'Manrope',
+                                fontSize: 11,
+                                fontWeight: FontWeight.w600,
+                                color: _darkText,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
-                  const SizedBox(width: 5),
-                  Text(
-                    unit.openIssues == 1
-                        ? '1 Open Issue'
-                        : '${unit.openIssues} Open Issues',
-                    style: const TextStyle(
-                      fontSize: 11,
-                      fontWeight: FontWeight.w600,
-                      color: _issueOrange,
+
+                    const SizedBox(width: 8),
+
+                    Flexible(
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.end,
+                        children: [
+                          Icon(
+                            unit.openIssues > 0
+                                ? Icons.error_outline_rounded
+                                : Icons.check_circle_outline_rounded,
+                            size: 14,
+                            color: issueColor,
+                          ),
+                          const SizedBox(width: 4),
+                          Flexible(
+                            child: Text(
+                              _issueLabel,
+                              maxLines: 2,
+                              style: TextStyle(
+                                fontFamily: 'Manrope',
+                                fontSize: 11,
+                                fontWeight: FontWeight.w700,
+                                color: issueColor,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
-                ] else
-                  const Text(
-                    'No Open Issues',
-                    style: TextStyle(
-                      fontSize: 11,
-                      fontWeight: FontWeight.w600,
-                      color: _brandGreen,
-                    ),
-                  ),
+                  ],
+                ),
               ],
             ),
-
-            const SizedBox(height: 8),
-
-            Text(
-              _tenancyLabel,
-              style: TextStyle(
-                fontSize: 11,
-                fontWeight: FontWeight.w600,
-                color: _tenancyColor,
-              ),
-            ),
-          ],
+          ),
         ),
       ),
     );

@@ -10,107 +10,106 @@ import 'package:tenant_trail/features/shell/tenant_shell.dart';
 
 void main() {
   group('Terms of Service and Privacy Policy', () {
-    testWidgets('Sign Up requires accepting legal consent modal before ChooseRoleScreen', (
-      WidgetTester tester,
-    ) async {
-      final store = MockStore.seeded();
-      addTearDown(store.dispose);
+    testWidgets(
+      'Sign Up requires accepting legal consent modal before ChooseRoleScreen',
+      (WidgetTester tester) async {
+        final store = MockStore.seeded();
+        addTearDown(store.dispose);
 
-      await tester.pumpWidget(
-        ProviderScope(
-          overrides: [mockStoreProvider.overrideWithValue(store)],
-          child: const MaterialApp(home: AuthScreen()),
-        ),
-      );
+        await tester.pumpWidget(
+          ProviderScope(
+            overrides: [mockStoreProvider.overrideWithValue(store)],
+            child: const MaterialApp(home: AuthScreen()),
+          ),
+        );
 
-      final fields = find.byType(TextField);
-      await tester.enterText(fields.at(0), 'Alex Rivera');
-      await tester.enterText(fields.at(1), 'alex.legal@example.com');
-      await tester.enterText(fields.at(2), 'secret123');
-      await tester.ensureVisible(find.text('Continue'));
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('Continue'));
-      await tester.pumpAndSettle();
+        final fields = find.byType(TextField);
+        await tester.enterText(fields.at(0), 'Alex Rivera');
+        await tester.enterText(fields.at(1), 'alex.legal@example.com');
+        await tester.enterText(fields.at(2), 'secret123');
+        await tester.ensureVisible(find.text('Continue'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Continue'));
+        await tester.pumpAndSettle();
 
-      expect(find.text('Review & Accept'), findsOneWidget);
-      expect(find.byType(ChooseRoleScreen), findsNothing);
+        expect(find.text('Review & Accept'), findsOneWidget);
+        expect(find.byType(ChooseRoleScreen), findsNothing);
 
-      // Declining stays on AuthScreen without creating an account.
-      await tester.tap(find.text('Decline'));
-      await tester.pumpAndSettle();
-      expect(find.byType(AuthScreen), findsOneWidget);
-      expect(store.currentUserId, isNull);
+        await tester.tap(find.text('Decline'));
+        await tester.pumpAndSettle();
+        expect(find.byType(AuthScreen), findsOneWidget);
+        expect(store.currentUserId, isNull);
 
-      // Re-open, open Privacy Policy sheet, accept checkbox, and proceed.
-      await tester.tap(find.text('Continue'));
-      await tester.pumpAndSettle();
+        await tester.tap(find.text('Continue'));
+        await tester.pumpAndSettle();
 
-      await tester.tap(find.text('Privacy Policy').first);
-      await tester.pumpAndSettle();
-      expect(find.text('1. Information We Collect'), findsOneWidget);
-      await tester.tap(find.text('Close'));
-      await tester.pumpAndSettle();
+        await tester.tap(find.text('Privacy Policy').first);
+        await tester.pumpAndSettle();
+        expect(find.text('1. Information We Collect'), findsOneWidget);
+        await tester.tap(find.text('Close'));
+        await tester.pumpAndSettle();
 
-      await tester.tap(find.byType(Checkbox));
-      await tester.pump();
-      await tester.tap(find.text('Accept & Continue'));
-      await tester.pumpAndSettle();
+        await tester.tap(find.byType(Checkbox));
+        await tester.pump();
+        await tester.tap(find.text('Accept & Continue'));
+        await tester.pumpAndSettle();
 
-      expect(find.byType(ChooseRoleScreen), findsOneWidget);
-      expect(store.currentProfile?.email, 'alex.legal@example.com');
-    });
+        expect(find.byType(ChooseRoleScreen), findsOneWidget);
+        expect(store.currentProfile?.email, 'alex.legal@example.com');
+      },
+    );
 
-    testWidgets('Log In skips consent popup and exposes readable Terms & Privacy sheets', (
-      WidgetTester tester,
-    ) async {
-      final store = MockStore.seeded();
-      addTearDown(store.dispose);
+    testWidgets(
+      'Log In skips consent popup and exposes readable Terms & Privacy sheets',
+      (WidgetTester tester) async {
+        final store = MockStore.seeded();
+        addTearDown(store.dispose);
 
-      await tester.pumpWidget(
-        ProviderScope(
-          overrides: [mockStoreProvider.overrideWithValue(store)],
-          child: MaterialApp(
-            home: Builder(
-              builder: (context) => Scaffold(
-                body: Center(
-                  child: ElevatedButton(
-                    onPressed: () => showLegalDocumentSheet(
-                      context,
-                      LegalDocumentType.termsOfService,
+        await tester.pumpWidget(
+          ProviderScope(
+            overrides: [mockStoreProvider.overrideWithValue(store)],
+            child: MaterialApp(
+              home: Builder(
+                builder: (context) => Scaffold(
+                  body: Center(
+                    child: ElevatedButton(
+                      onPressed: () => showLegalDocumentSheet(
+                        context,
+                        LegalDocumentType.termsOfService,
+                      ),
+                      child: const Text('Open Terms'),
                     ),
-                    child: const Text('Open Terms'),
                   ),
                 ),
               ),
             ),
           ),
-        ),
-      );
+        );
 
-      await tester.tap(find.text('Open Terms'));
-      await tester.pumpAndSettle();
-      expect(find.text('1. Acceptance of Terms'), findsOneWidget);
-      await tester.tap(find.text('Close'));
-      await tester.pumpAndSettle();
+        await tester.tap(find.text('Open Terms'));
+        await tester.pumpAndSettle();
+        expect(find.text('1. Acceptance of Terms'), findsOneWidget);
+        await tester.tap(find.text('Close'));
+        await tester.pumpAndSettle();
 
-      // Verify Log In proceeds straight to TenantShell without consent popup.
-      await tester.pumpWidget(
-        ProviderScope(
-          overrides: [mockStoreProvider.overrideWithValue(store)],
-          child: const MaterialApp(home: AuthScreen(initialIsSignUp: false)),
-        ),
-      );
+        await tester.pumpWidget(
+          ProviderScope(
+            overrides: [mockStoreProvider.overrideWithValue(store)],
+            child: const MaterialApp(home: AuthScreen(initialIsSignUp: false)),
+          ),
+        );
 
-      final fields = find.byType(TextField);
-      await tester.enterText(fields.at(0), MockStore.demoTenantEmail);
-      await tester.enterText(fields.at(1), MockStore.demoPassword);
-      await tester.ensureVisible(find.text('Continue'));
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('Continue'));
-      await tester.pumpAndSettle();
+        final fields = find.byType(TextField);
+        await tester.enterText(fields.at(0), MockStore.demoTenantEmail);
+        await tester.enterText(fields.at(1), MockStore.demoPassword);
+        await tester.ensureVisible(find.text('Continue'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.text('Continue'));
+        await tester.pumpAndSettle();
 
-      expect(find.text('Review & Accept'), findsNothing);
-      expect(find.byType(TenantShell), findsOneWidget);
-    });
+        expect(find.text('Review & Accept'), findsNothing);
+        expect(find.byType(TenantShell), findsOneWidget);
+      },
+    );
   });
 }

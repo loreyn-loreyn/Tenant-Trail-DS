@@ -9,8 +9,6 @@ import '../utils/timeline_format.dart';
 import 'priority_chip.dart';
 import 'status_chip.dart';
 
-/// One row of the timeline: node + connecting line on the left,
-/// editorial maintenance card with left semantic accent on the right.
 class TimelineItem extends StatelessWidget {
   const TimelineItem({
     super.key,
@@ -79,8 +77,9 @@ class TimelineItem extends StatelessWidget {
                     height: done ? 18 : 13,
                     decoration: BoxDecoration(
                       shape: BoxShape.circle,
-                      color:
-                          done ? TimelineColors.resolved : TimelineColors.card,
+                      color: done
+                          ? TimelineColors.resolved
+                          : TimelineColors.card,
                       border: Border.all(
                         color: issue.status.color,
                         width: done ? 0 : 3,

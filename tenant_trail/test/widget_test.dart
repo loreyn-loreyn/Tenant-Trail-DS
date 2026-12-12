@@ -106,7 +106,6 @@ void main() {
       await _swipeToNextPage(tester);
       await _swipeToNextPage(tester);
 
-      // Drag halfway from Page 3 to Page 4: Page 4 foreground should stay empty.
       final gesture = await tester.startGesture(const Offset(320, 300));
       await gesture.moveBy(const Offset(-220, 0));
       await tester.pump(const Duration(milliseconds: 80));
@@ -119,7 +118,6 @@ void main() {
       expect(find.byType(TenantTrailBranding), findsOneWidget);
       expect(find.text('Get Started'), findsOneWidget);
 
-      // Tap Get Started and verify seamless Hero transition to AuthScreen.
       await tester.tap(find.text('Get Started'));
       await tester.pump(const Duration(milliseconds: 250));
       expect(tester.takeException(), isNull);

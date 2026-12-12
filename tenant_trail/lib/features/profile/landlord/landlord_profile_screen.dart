@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:material_ui/material_ui.dart';
 
 import '../../../backend/models/backend_exception.dart';
@@ -81,9 +82,30 @@ class _LandlordProfileScreenState extends ConsumerState<LandlordProfileScreen> {
     }).toList();
   }
 
+  Future<void> _pickAvatar() async {
+    final picker = ImagePicker();
+    final picked = await picker.pickImage(
+      source: ImageSource.gallery,
+      maxWidth: 800,
+      imageQuality: 85,
+    );
+    if (picked == null || !mounted) return;
+    try {
+      final updated = await ref
+          .read(profileRepositoryProvider)
+          .updateProfile(avatarUrl: picked.path);
+      if (!mounted) return;
+      setState(() => _profile = updated);
+      ref.invalidate(currentUserProfileProvider);
+      _showSnack('Profile photo updated.');
+    } on BackendException catch (e) {
+      _showSnack(e.message);
+    }
+  }
+
   void _openEditProfileSheet() {
     final nameController = TextEditingController(
-      text: _profile?.fullName ?? 'Sarah Jenkins',
+      text: _profile?.fullName ?? '',
     );
     final bioController = TextEditingController(
       text: _profile?.bio ?? _defaultBio,
@@ -119,6 +141,7 @@ class _LandlordProfileScreenState extends ConsumerState<LandlordProfileScreen> {
               const SizedBox(height: 16),
               TextField(
                 controller: nameController,
+                textCapitalization: TextCapitalization.words,
                 decoration: InputDecoration(
                   labelText: 'Full Name',
                   border: OutlineInputBorder(
@@ -298,16 +321,51 @@ class _LandlordProfileScreenState extends ConsumerState<LandlordProfileScreen> {
   }
 
   Future<void> _handleRemoveUnit(ManagedUnit uiUnit) async {
+    final isOccupied = uiUnit.status == UnitStatus.active;
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text(isOccupied ? 'Remove Tenant?' : 'Delete Unit?'),
+        content: Text(
+          isOccupied
+              ? 'This will remove ${uiUnit.tenantLabel} from ${uiUnit.unitAndProperty}.'
+              : 'This will permanently delete ${uiUnit.unitAndProperty}.',
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, false),
+            child: const Text('Cancel'),
+          ),
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext, true),
+            child: Text(
+              isOccupied ? 'Remove' : 'Delete',
+              style: const TextStyle(color: Color(0xFFD9532F)),
+            ),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true || !mounted) return;
+
     try {
       await ref.read(profileRepositoryProvider).removeTenantOrUnit(uiUnit.id);
       await _loadData();
-      _showSnack('Updated ${uiUnit.unitAndProperty}');
+      _showSnack(
+        isOccupied
+            ? 'Removed tenant from ${uiUnit.unitAndProperty}.'
+            : 'Deleted ${uiUnit.unitAndProperty}.',
+      );
     } on BackendException catch (e) {
       _showSnack(e.message);
     }
   }
 
   Future<void> _handleResendAction(ManagedUnit uiUnit) async {
+    if (uiUnit.status == UnitStatus.active) {
+      _showSnack('${uiUnit.unitAndProperty} is already occupied.');
+      return;
+    }
     final target = _managedUnits.firstWhere(
       (m) => m.unit.id == uiUnit.id,
       orElse: () => _managedUnits.first,
@@ -370,7 +428,7 @@ class _LandlordProfileScreenState extends ConsumerState<LandlordProfileScreen> {
   Widget build(BuildContext context) {
     final displayName = (_profile?.fullName.isNotEmpty ?? false)
         ? _profile!.fullName
-        : 'Sarah Jenkins';
+        : 'Landlord';
     final displayBio = (_profile?.bio?.trim().isNotEmpty ?? false)
         ? _profile!.bio!.trim()
         : _defaultBio;
@@ -479,6 +537,7 @@ class _LandlordProfileScreenState extends ConsumerState<LandlordProfileScreen> {
                             ],
                           ),
                           IconButton(
+                            tooltip: 'Edit Profile',
                             onPressed: _openEditProfileSheet,
                             icon: const Icon(
                               Icons.more_vert_rounded,
@@ -510,6 +569,8 @@ class _LandlordProfileScreenState extends ConsumerState<LandlordProfileScreen> {
                               name: displayName,
                               role: 'LANDLORD',
                               bio: displayBio,
+                              avatarPath: _profile?.avatarUrl,
+                              onTapAvatar: _pickAvatar,
                             ),
                             const SizedBox(height: 22),
                             if (_uiUnits.isEmpty)
@@ -611,7 +672,7 @@ class _LandlordProfileScreenState extends ConsumerState<LandlordProfileScreen> {
                             const SizedBox(height: 14),
                             Center(
                               child: Text(
-                                'Tenant Trail v2.4.0 • Secured with GlassGuard',
+                                'Tenant Trail • Property Management',
                                 style: TextStyle(
                                   fontSize: 11,
                                   color: Colors.grey.shade500,

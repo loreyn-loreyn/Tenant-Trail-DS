@@ -475,7 +475,9 @@ class _SignUpLegalConsentDialogState extends State<_SignUpLegalConsentDialog> {
                             color: _LegalTheme.bodyText,
                           ),
                           children: [
-                            const TextSpan(text: 'I have read and agree to the '),
+                            const TextSpan(
+                              text: 'I have read and agree to the ',
+                            ),
                             TextSpan(
                               text: 'Terms of Service',
                               recognizer: _termsRecognizer,
@@ -509,12 +511,15 @@ class _SignUpLegalConsentDialogState extends State<_SignUpLegalConsentDialog> {
               width: double.infinity,
               height: 52,
               child: ElevatedButton(
-                onPressed: _accepted ? () => Navigator.pop(context, true) : null,
+                onPressed: _accepted
+                    ? () => Navigator.pop(context, true)
+                    : null,
                 style: ElevatedButton.styleFrom(
                   backgroundColor: _LegalTheme.green,
                   foregroundColor: Colors.white,
-                  disabledBackgroundColor:
-                      _LegalTheme.green.withValues(alpha: 0.35),
+                  disabledBackgroundColor: _LegalTheme.green.withValues(
+                    alpha: 0.35,
+                  ),
                   disabledForegroundColor: Colors.white.withValues(alpha: 0.8),
                   elevation: 0,
                   shape: RoundedRectangleBorder(

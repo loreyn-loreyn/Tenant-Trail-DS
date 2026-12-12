@@ -372,7 +372,10 @@ class IssueDescriptionField extends StatelessWidget {
                       bottom: 10,
                       child: Text(
                         '${value.text.characters.length} / $maxLength',
-                        style: const TextStyle(color: issueMuted, fontSize: 13.5),
+                        style: const TextStyle(
+                          color: issueMuted,
+                          fontSize: 13.5,
+                        ),
                       ),
                     ),
                   ],
@@ -417,10 +420,7 @@ class IssueDescriptionField extends StatelessWidget {
     maxLengthEnforcement: counterInside ? MaxLengthEnforcement.enforced : null,
     decoration: InputDecoration(
       hintText: 'Describe the issue in detail',
-      hintStyle: const TextStyle(
-        color: issueMuted,
-        fontSize: 16,
-      ),
+      hintStyle: const TextStyle(color: issueMuted, fontSize: 16),
       contentPadding: counterInside
           ? EdgeInsets.fromLTRB(
               16,

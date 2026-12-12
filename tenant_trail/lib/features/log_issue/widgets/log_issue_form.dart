@@ -224,9 +224,7 @@ class _LogIssueFormState extends State<LogIssueForm> {
       category: _category,
       urgency: _urgency,
       description: _description.text,
-      photos: List.unmodifiable([
-        for (final photo in _photos) ?photo.file,
-      ]),
+      photos: List.unmodifiable([for (final photo in _photos) ?photo.file]),
     );
   }
 
@@ -412,8 +410,7 @@ class _LogIssueFormState extends State<LogIssueForm> {
     }
     if (location == null) {
       _feedback(
-        widget.noLocationNotice ??
-            'Your rental unit is unavailable. Please try again once it is linked to your account.',
+        widget.noLocationNotice ?? 'Your rental unit is unavailable. Please try again once it is linked to your account.',
       );
       return;
     }
@@ -426,9 +423,7 @@ class _LogIssueFormState extends State<LogIssueForm> {
           category: category,
           urgency: urgency,
           description: description,
-          photos: [
-            for (final photo in _photos) ?photo.file,
-          ],
+          photos: [for (final photo in _photos) ?photo.file],
           postedAt: DateTime.now().toUtc(),
         ),
       );
@@ -451,8 +446,7 @@ class _LogIssueFormState extends State<LogIssueForm> {
     final location = widget.location;
     if (location == null) {
       _feedback(
-        widget.noLocationNotice ??
-            'Your rental unit is unavailable. Please try again once it is linked to your account.',
+        widget.noLocationNotice ?? 'Your rental unit is unavailable. Please try again once it is linked to your account.',
       );
       return;
     }
@@ -530,8 +524,7 @@ class _LogIssueFormState extends State<LogIssueForm> {
             if (!mounted) return;
             setState(() {
               entry.failed = true;
-              _publishError =
-                  'Some photos failed to upload. Your draft is saved—retry to post.';
+              _publishError = 'Some photos failed to upload. Your draft is saved—retry to post.';
             });
             _feedback(
               'Some photos failed to upload. Your draft is saved—retry to post.',
@@ -552,8 +545,7 @@ class _LogIssueFormState extends State<LogIssueForm> {
       } catch (_) {
         if (mounted) {
           setState(
-            () => _publishError =
-                'Your draft and photos are saved, but posting failed. Please retry.',
+            () => _publishError = 'Your draft and photos are saved, but posting failed. Please retry.',
           );
           _feedback('Couldn\'t post the report. Please try again.');
         }
@@ -691,59 +683,30 @@ class _LogIssueFormState extends State<LogIssueForm> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
-                    if (widget.noLocationNotice case final notice?)
-                      if (widget.location == null)
-                        Padding(
-                          padding: const EdgeInsets.only(bottom: 16),
-                          child: Semantics(
-                            liveRegion: true,
-                            child: IssueNotice(notice, isError: true),
-                          ),
-                        ),
-                    if (_draftId == null && _availableDrafts.isNotEmpty)
-                      Padding(
-                        padding: const EdgeInsets.only(bottom: 16),
-                        child: IssueNotice(
-                          'You have ${_availableDrafts.length} saved '
-                          '${_availableDrafts.length == 1 ? 'draft' : 'drafts'}.',
-                          compact: true,
-                          action: TextButton(
-                            onPressed: _busy
-                                ? null
-                                : () => _applyLoadedDraft(
-                                    _availableDrafts.first,
-                                  ),
-                            style: TextButton.styleFrom(
-                              foregroundColor: issueGreen,
-                              minimumSize: const Size(0, 36),
-                              tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 8,
-                                vertical: 4,
+                          if (widget.noLocationNotice case final notice?)
+                            if (widget.location == null)
+                              Padding(
+                                padding: const EdgeInsets.only(bottom: 16),
+                                child: Semantics(
+                                  liveRegion: true,
+                                  child: IssueNotice(notice, isError: true),
+                                ),
                               ),
-                            ),
-                            child: const Text(
-                              'Resume',
-                              style: TextStyle(
-                                fontSize: 13,
-                                fontWeight: FontWeight.w700,
-                              ),
-                            ),
-                          ),
-                        ),
-                      ),
-                    if (_draftId != null)
-                      Padding(
-                        padding: const EdgeInsets.only(bottom: 16),
-                        child: IssueNotice(
-                          'Draft saved',
-                          compact: true,
-                          action: widget.deleteDraft == null
-                              ? null
-                              : TextButton(
-                                  onPressed: _busy ? null : _deleteDraft,
+                          if (_draftId == null && _availableDrafts.isNotEmpty)
+                            Padding(
+                              padding: const EdgeInsets.only(bottom: 16),
+                              child: IssueNotice(
+                                'You have ${_availableDrafts.length} saved '
+                                '${_availableDrafts.length == 1 ? 'draft' : 'drafts'}.',
+                                compact: true,
+                                action: TextButton(
+                                  onPressed: _busy
+                                      ? null
+                                      : () => _applyLoadedDraft(
+                                          _availableDrafts.first,
+                                        ),
                                   style: TextButton.styleFrom(
-                                    foregroundColor: issueError,
+                                    foregroundColor: issueGreen,
                                     minimumSize: const Size(0, 36),
                                     tapTargetSize:
                                         MaterialTapTargetSize.shrinkWrap,
@@ -753,178 +716,213 @@ class _LogIssueFormState extends State<LogIssueForm> {
                                     ),
                                   ),
                                   child: const Text(
-                                    'Delete draft',
+                                    'Resume',
                                     style: TextStyle(
                                       fontSize: 13,
-                                      fontWeight: FontWeight.w600,
+                                      fontWeight: FontWeight.w700,
                                     ),
                                   ),
                                 ),
-                        ),
-                      ),
-                    if (_publishError case final publishError?)
-                      Padding(
-                        padding: const EdgeInsets.only(bottom: 16),
-                        child: Semantics(
-                          liveRegion: true,
-                          child: IssueNotice(
-                            publishError,
-                            isError: true,
-                            action: TextButton(
-                              onPressed: _busy ? null : _post,
-                              style: TextButton.styleFrom(
-                                foregroundColor: issueError,
-                                minimumSize: const Size(0, 36),
-                                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 8,
-                                  vertical: 4,
+                              ),
+                            ),
+                          if (_draftId != null)
+                            Padding(
+                              padding: const EdgeInsets.only(bottom: 16),
+                              child: IssueNotice(
+                                'Draft saved',
+                                compact: true,
+                                action: widget.deleteDraft == null
+                                    ? null
+                                    : TextButton(
+                                        onPressed: _busy ? null : _deleteDraft,
+                                        style: TextButton.styleFrom(
+                                          foregroundColor: issueError,
+                                          minimumSize: const Size(0, 36),
+                                          tapTargetSize:
+                                              MaterialTapTargetSize.shrinkWrap,
+                                          padding: const EdgeInsets.symmetric(
+                                            horizontal: 8,
+                                            vertical: 4,
+                                          ),
+                                        ),
+                                        child: const Text(
+                                          'Delete draft',
+                                          style: TextStyle(
+                                            fontSize: 13,
+                                            fontWeight: FontWeight.w600,
+                                          ),
+                                        ),
+                                      ),
+                              ),
+                            ),
+                          if (_publishError case final publishError?)
+                            Padding(
+                              padding: const EdgeInsets.only(bottom: 16),
+                              child: Semantics(
+                                liveRegion: true,
+                                child: IssueNotice(
+                                  publishError,
+                                  isError: true,
+                                  action: TextButton(
+                                    onPressed: _busy ? null : _post,
+                                    style: TextButton.styleFrom(
+                                      foregroundColor: issueError,
+                                      minimumSize: const Size(0, 36),
+                                      tapTargetSize:
+                                          MaterialTapTargetSize.shrinkWrap,
+                                      padding: const EdgeInsets.symmetric(
+                                        horizontal: 8,
+                                        vertical: 4,
+                                      ),
+                                    ),
+                                    child: const Text(
+                                      'Retry',
+                                      style: TextStyle(
+                                        fontSize: 13,
+                                        fontWeight: FontWeight.w700,
+                                      ),
+                                    ),
+                                  ),
                                 ),
                               ),
-                              child: const Text(
-                                'Retry',
-                                style: TextStyle(
-                                  fontSize: 13,
-                                  fontWeight: FontWeight.w700,
-                                ),
-                              ),
                             ),
+                          if (_validate)
+                            ValueListenableBuilder<TextEditingValue>(
+                              valueListenable: _description,
+                              builder: (context, value, _) {
+                                if (!_missingLocation &&
+                                    _category != null &&
+                                    _urgency != null &&
+                                    IssueDescriptionField.errorFor(
+                                          value.text,
+                                        ) ==
+                                        null) {
+                                  return const SizedBox.shrink();
+                                }
+                                return Padding(
+                                  padding: const EdgeInsets.only(bottom: 16),
+                                  child: Semantics(
+                                    liveRegion: true,
+                                    child: const IssueNotice(
+                                      'Review the highlighted fields before posting.',
+                                      isError: true,
+                                    ),
+                                  ),
+                                );
+                              },
+                            ),
+                          if (widget.locationFieldBuilder
+                              case final buildLocation?) ...[
+                            buildLocation(_validate && _missingLocation),
+                            const SizedBox(height: 24),
+                          ],
+                          IssueCategoryField(
+                            compact: true,
+                            otherLabel: 'Others',
+                            value: _category,
+                            onChanged: (value) =>
+                                setState(() => _category = value),
+                            showError: _validate && _category == null,
                           ),
-                        ),
-                      ),
-                    if (_validate)
-                      ValueListenableBuilder<TextEditingValue>(
-                        valueListenable: _description,
-                        builder: (context, value, _) {
-                          if (!_missingLocation &&
-                              _category != null &&
-                              _urgency != null &&
-                              IssueDescriptionField.errorFor(value.text) ==
-                                  null) {
-                            return const SizedBox.shrink();
-                          }
-                          return Padding(
-                            padding: const EdgeInsets.only(bottom: 16),
-                            child: Semantics(
-                              liveRegion: true,
-                              child: const IssueNotice(
-                                'Review the highlighted fields before posting.',
-                                isError: true,
-                              ),
-                            ),
-                          );
-                        },
-                      ),
-                    if (widget.locationFieldBuilder
-                        case final buildLocation?) ...[
-                      buildLocation(_validate && _missingLocation),
-                      const SizedBox(height: 24),
-                    ],
-                    IssueCategoryField(
-                      compact: true,
-                      otherLabel: 'Others',
-                      value: _category,
-                      onChanged: (value) => setState(() => _category = value),
-                      showError: _validate && _category == null,
-                    ),
-                    const SizedBox(height: 24),
-                    IssueUrgencyField(
-                      value: _urgency,
-                      onChanged: (value) => setState(() => _urgency = value),
-                      showError: _validate && _urgency == null,
-                      horizontal: true,
-                    ),
-                    const SizedBox(height: 28),
-                    IssueDescriptionField(
-                      controller: _description,
-                      validate: _validate,
-                      counterInside: true,
-                    ),
-                    const SizedBox(height: 28),
-                    IssuePhotos(
-                      thumbnails: [
-                        for (final photo in _photos) _buildThumbnail(photo),
-                      ],
-                      failedIndices: failedIndices,
-                      uploadedIndices: uploadedIndices,
-                      onGallery: () => _addEvidence(capture: false),
-                      onCamera: () => _addEvidence(capture: true),
-                      onRemove: _removePhotoAt,
-                      busy: _busy,
-                    ),
-                    const SizedBox(height: 20),
-                    const IssueNotice(
-                      'Date and time are added automatically when you post. Posted reports cannot be edited.',
-                      compact: true,
-                    ),
-                  ],
-                ),
-              ),
-            ),
-          ),
-        ),
-      ),
-      // Sticky Bottom Submit Dock (hides when keyboard is open for more typing space)
-      if (MediaQuery.viewInsetsOf(context).bottom == 0)
-        Container(
-        decoration: const BoxDecoration(
-          color: Colors.white,
-          border: Border(top: BorderSide(color: issueBorder, width: 1)),
-        ),
-        child: SafeArea(
-          top: false,
-          child: Center(
-            child: ConstrainedBox(
-              constraints: const BoxConstraints(maxWidth: 560),
-              child: Padding(
-                padding: const EdgeInsets.fromLTRB(16, 12, 16, 14),
-                child: SizedBox(
-                  width: double.infinity,
-                  child: FilledButton(
-                    onPressed: _busy ? null : _post,
-                    style: FilledButton.styleFrom(
-                      backgroundColor: issueHeroDark,
-                      foregroundColor: Colors.white,
-                      minimumSize: const Size(0, 54),
-                      shape: RoundedRectangleBorder(
-                        borderRadius: BorderRadius.circular(16),
-                      ),
-                      padding: const EdgeInsets.all(14),
-                      textStyle: const TextStyle(
-                        fontSize: 16,
-                        fontWeight: FontWeight.w700,
-                      ),
-                    ),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        if (_posting)
-                          const SizedBox.square(
-                            dimension: 20,
-                            child: CircularProgressIndicator(
-                              strokeWidth: 2,
-                              color: Colors.white,
-                            ),
-                          )
-                        else
-                          const Icon(Icons.send_rounded, size: 19),
-                        const SizedBox(width: 8),
-                        Flexible(
-                          child: Text(
-                            _posting ? 'Posting…' : 'Post to Timeline',
-                            textAlign: TextAlign.center,
+                          const SizedBox(height: 24),
+                          IssueUrgencyField(
+                            value: _urgency,
+                            onChanged: (value) =>
+                                setState(() => _urgency = value),
+                            showError: _validate && _urgency == null,
+                            horizontal: true,
                           ),
-                        ),
-                      ],
+                          const SizedBox(height: 28),
+                          IssueDescriptionField(
+                            controller: _description,
+                            validate: _validate,
+                            counterInside: true,
+                          ),
+                          const SizedBox(height: 28),
+                          IssuePhotos(
+                            thumbnails: [
+                              for (final photo in _photos)
+                                _buildThumbnail(photo),
+                            ],
+                            failedIndices: failedIndices,
+                            uploadedIndices: uploadedIndices,
+                            onGallery: () => _addEvidence(capture: false),
+                            onCamera: () => _addEvidence(capture: true),
+                            onRemove: _removePhotoAt,
+                            busy: _busy,
+                          ),
+                          const SizedBox(height: 20),
+                          const IssueNotice(
+                            'Date and time are added automatically when you post. Posted reports cannot be edited.',
+                            compact: true,
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ),
               ),
             ),
-          ),
-        ),
-      ),
+            if (MediaQuery.viewInsetsOf(context).bottom == 0)
+              Container(
+                decoration: const BoxDecoration(
+                  color: Colors.white,
+                  border: Border(top: BorderSide(color: issueBorder, width: 1)),
+                ),
+                child: SafeArea(
+                  top: false,
+                  child: Center(
+                    child: ConstrainedBox(
+                      constraints: const BoxConstraints(maxWidth: 560),
+                      child: Padding(
+                        padding: const EdgeInsets.fromLTRB(16, 12, 16, 14),
+                        child: SizedBox(
+                          width: double.infinity,
+                          child: FilledButton(
+                            onPressed: _busy ? null : _post,
+                            style: FilledButton.styleFrom(
+                              backgroundColor: issueHeroDark,
+                              foregroundColor: Colors.white,
+                              minimumSize: const Size(0, 54),
+                              shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(16),
+                              ),
+                              padding: const EdgeInsets.all(14),
+                              textStyle: const TextStyle(
+                                fontSize: 16,
+                                fontWeight: FontWeight.w700,
+                              ),
+                            ),
+                            child: Row(
+                              mainAxisSize: MainAxisSize.min,
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                if (_posting)
+                                  const SizedBox.square(
+                                    dimension: 20,
+                                    child: CircularProgressIndicator(
+                                      strokeWidth: 2,
+                                      color: Colors.white,
+                                    ),
+                                  )
+                                else
+                                  const Icon(Icons.send_rounded, size: 19),
+                                const SizedBox(width: 8),
+                                Flexible(
+                                  child: Text(
+                                    _posting ? 'Posting…' : 'Post to Timeline',
+                                    textAlign: TextAlign.center,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
           ],
         ),
       ),

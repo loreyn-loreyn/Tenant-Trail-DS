@@ -24,9 +24,6 @@ import 'widgets/photos_tab.dart';
 import 'widgets/schedule_card.dart';
 import 'widgets/status_trail.dart';
 
-/// Issue Details for both roles.
-/// Combines a rich botanical gradient header, category badge, visual 4-stage
-/// progress ribbon, zoomable photo evidence, and elder-friendly typography.
 class IssueDetailsScreen extends ConsumerStatefulWidget {
   const IssueDetailsScreen({
     super.key,
@@ -79,7 +76,7 @@ class _IssueDetailsScreenState extends ConsumerState<IssueDetailsScreen> {
     super.dispose();
   }
 
-  // ---- Photo Resolution (supports both Mock bytes & Supabase signed URLs) ----
+  // Photo Resolution (supports both Mock bytes & Supabase signed URLs)
 
   List<PhotoSource> _resolvePhotos(List<IssuePhoto> photos) {
     final mockStore = ref.read(mockStoreProvider);
@@ -93,7 +90,7 @@ class _IssueDetailsScreenState extends ConsumerState<IssueDetailsScreen> {
     return resolved;
   }
 
-  // ---- Loading ----
+  // Loading
 
   Future<void> _load({bool silent = false}) async {
     if (!silent) setState(() => _error = null);
@@ -139,7 +136,7 @@ class _IssueDetailsScreenState extends ConsumerState<IssueDetailsScreen> {
     );
   }
 
-  // ---- Actions ----
+  // Actions
 
   Future<bool> _run(
     Future<void> Function() action, {
@@ -169,9 +166,9 @@ class _IssueDetailsScreenState extends ConsumerState<IssueDetailsScreen> {
   }
 
   Future<void> _acknowledge() => _run(
-        () => _repo.changeStatus(widget.issueId, IssueStatus.acknowledged),
-        refreshHome: true,
-      );
+    () => _repo.changeStatus(widget.issueId, IssueStatus.acknowledged),
+    refreshHome: true,
+  );
 
   Future<void> _decline() async {
     final ok = await _confirm(
@@ -187,9 +184,9 @@ class _IssueDetailsScreenState extends ConsumerState<IssueDetailsScreen> {
   }
 
   Future<void> _resolve() => _run(
-        () => _repo.changeStatus(widget.issueId, IssueStatus.resolved),
-        refreshHome: true,
-      );
+    () => _repo.changeStatus(widget.issueId, IssueStatus.resolved),
+    refreshHome: true,
+  );
 
   Future<void> _proposeTime() async {
     final range = await _pickSchedule();
@@ -204,10 +201,8 @@ class _IssueDetailsScreenState extends ConsumerState<IssueDetailsScreen> {
     );
   }
 
-  Future<void> _confirmSchedule() => _run(
-        () => _repo.confirmSchedule(widget.issueId),
-        refreshHome: true,
-      );
+  Future<void> _confirmSchedule() =>
+      _run(() => _repo.confirmSchedule(widget.issueId), refreshHome: true);
 
   Future<void> _requestReschedule() async {
     final message = await showDialog<String>(
@@ -224,9 +219,8 @@ class _IssueDetailsScreenState extends ConsumerState<IssueDetailsScreen> {
     );
   }
 
-  Future<bool> _addNote(String body) => _run(
-        () => _repo.addNote(issueId: widget.issueId, body: body),
-      );
+  Future<bool> _addNote(String body) =>
+      _run(() => _repo.addNote(issueId: widget.issueId, body: body));
 
   Future<void> _addPhoto() async {
     final source = await showModalBottomSheet<ImageSource>(
@@ -347,8 +341,8 @@ class _IssueDetailsScreenState extends ConsumerState<IssueDetailsScreen> {
       final contentType = lower.endsWith('.png')
           ? 'image/png'
           : lower.endsWith('.webp')
-              ? 'image/webp'
-              : 'image/jpeg';
+          ? 'image/webp'
+          : 'image/jpeg';
       final ok = await _run(
         () => _issueRepo.uploadPhoto(
           issueId: widget.issueId,
@@ -381,7 +375,7 @@ class _IssueDetailsScreenState extends ConsumerState<IssueDetailsScreen> {
     }
   }
 
-  // ---- Custom-Themed Pickers & Dialogs ----
+  // Custom-Themed Pickers & Dialogs
 
   ThemeData _pickerTheme(BuildContext context) {
     final base = Theme.of(context);
@@ -408,29 +402,34 @@ class _IssueDetailsScreenState extends ConsumerState<IssueDetailsScreen> {
       ),
       timePickerTheme: TimePickerThemeData(
         backgroundColor: DetailColors.card,
-        hourMinuteColor: WidgetStateColor.resolveWith((states) =>
-            states.contains(WidgetState.selected)
-                ? DetailColors.primarySoft
-                : DetailColors.surfaceVariant),
-        hourMinuteTextColor: WidgetStateColor.resolveWith((states) =>
-            states.contains(WidgetState.selected)
-                ? DetailColors.primaryDark
-                : DetailColors.neutral),
-        dayPeriodColor: WidgetStateColor.resolveWith((states) =>
-            states.contains(WidgetState.selected)
-                ? DetailColors.primary
-                : DetailColors.surfaceVariant),
-        dayPeriodTextColor: WidgetStateColor.resolveWith((states) =>
-            states.contains(WidgetState.selected)
-                ? Colors.white
-                : DetailColors.neutral),
+        hourMinuteColor: WidgetStateColor.resolveWith(
+          (states) => states.contains(WidgetState.selected)
+              ? DetailColors.primarySoft
+              : DetailColors.surfaceVariant,
+        ),
+        hourMinuteTextColor: WidgetStateColor.resolveWith(
+          (states) => states.contains(WidgetState.selected)
+              ? DetailColors.primaryDark
+              : DetailColors.neutral,
+        ),
+        dayPeriodColor: WidgetStateColor.resolveWith(
+          (states) => states.contains(WidgetState.selected)
+              ? DetailColors.primary
+              : DetailColors.surfaceVariant,
+        ),
+        dayPeriodTextColor: WidgetStateColor.resolveWith(
+          (states) => states.contains(WidgetState.selected)
+              ? Colors.white
+              : DetailColors.neutral,
+        ),
         dayPeriodBorderSide: const BorderSide(color: DetailColors.line),
         dialBackgroundColor: DetailColors.background,
         dialHandColor: DetailColors.primary,
-        dialTextColor: WidgetStateColor.resolveWith((states) =>
-            states.contains(WidgetState.selected)
-                ? Colors.white
-                : DetailColors.neutral),
+        dialTextColor: WidgetStateColor.resolveWith(
+          (states) => states.contains(WidgetState.selected)
+              ? Colors.white
+              : DetailColors.neutral,
+        ),
         entryModeIconColor: DetailColors.secondary,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
       ),
@@ -478,10 +477,18 @@ class _IssueDetailsScreenState extends ConsumerState<IssueDetailsScreen> {
     if (endTime == null) return null;
 
     final start = DateTime(
-      date.year, date.month, date.day, startTime.hour, startTime.minute,
+      date.year,
+      date.month,
+      date.day,
+      startTime.hour,
+      startTime.minute,
     );
     final end = DateTime(
-      date.year, date.month, date.day, endTime.hour, endTime.minute,
+      date.year,
+      date.month,
+      date.day,
+      endTime.hour,
+      endTime.minute,
     );
     if (!end.isAfter(start)) {
       _toast('The end time must be after the start time.');
@@ -541,7 +548,7 @@ class _IssueDetailsScreenState extends ConsumerState<IssueDetailsScreen> {
     return ok ?? false;
   }
 
-  // ---- Role & Status Actions ----
+  // Role & Status Actions
 
   List<_Action> _actions(IssueDetailData d) {
     if (d.issue.status == IssueStatus.resolved) {
@@ -561,12 +568,9 @@ class _IssueDetailsScreenState extends ConsumerState<IssueDetailsScreen> {
           _Action('Acknowledge', Icons.check_rounded, _acknowledge),
         ];
       case IssueStatus.acknowledged:
-        return [
-          _Action('Propose time', Icons.event_outlined, _proposeTime),
-        ];
+        return [_Action('Propose time', Icons.event_outlined, _proposeTime)];
       case IssueStatus.scheduled:
-        final asked =
-            d.schedule?.status == ScheduleStatus.rescheduleRequested;
+        final asked = d.schedule?.status == ScheduleStatus.rescheduleRequested;
         return [
           _Action(
             asked ? 'Propose new time' : 'Change proposed time',
@@ -606,7 +610,7 @@ class _IssueDetailsScreenState extends ConsumerState<IssueDetailsScreen> {
     }
   }
 
-  // ---- UI ----
+  // UI
 
   @override
   Widget build(BuildContext context) {
@@ -639,12 +643,14 @@ class _IssueDetailsScreenState extends ConsumerState<IssueDetailsScreen> {
                   width: double.infinity,
                   decoration: const BoxDecoration(
                     color: DetailColors.background,
-                    borderRadius:
-                        BorderRadius.vertical(top: Radius.circular(30)),
+                    borderRadius: BorderRadius.vertical(
+                      top: Radius.circular(30),
+                    ),
                   ),
                   child: ClipRRect(
-                    borderRadius:
-                        const BorderRadius.vertical(top: Radius.circular(30)),
+                    borderRadius: const BorderRadius.vertical(
+                      top: Radius.circular(30),
+                    ),
                     child: Column(
                       children: [
                         Expanded(child: _sheetBody(data)),
@@ -664,8 +670,9 @@ class _IssueDetailsScreenState extends ConsumerState<IssueDetailsScreen> {
   Widget _heroHeader(IssueDetailData? data) {
     final issue = data?.issue;
     final unit = issue?.unitNumber;
-    final ticket =
-        (issue != null && issue.ticketNo.isNotEmpty) ? '#${issue.ticketNo}' : '';
+    final ticket = (issue != null && issue.ticketNo.isNotEmpty)
+        ? '#${issue.ticketNo}'
+        : '';
 
     return SafeArea(
       bottom: false,
@@ -838,7 +845,10 @@ class _IssueDetailsScreenState extends ConsumerState<IssueDetailsScreen> {
             Text(
               _error!,
               textAlign: TextAlign.center,
-              style: const TextStyle(fontSize: 15, color: DetailColors.secondary),
+              style: const TextStyle(
+                fontSize: 15,
+                color: DetailColors.secondary,
+              ),
             ),
             const SizedBox(height: 12),
             TextButton(onPressed: _load, child: const Text('Try again')),
@@ -848,7 +858,6 @@ class _IssueDetailsScreenState extends ConsumerState<IssueDetailsScreen> {
     );
   }
 
-  // Layout 1: status == reported
   Widget _reportedSheet(IssueDetailData d) {
     final issue = d.issue;
     final photos = _resolvePhotos(d.photos);
@@ -936,22 +945,22 @@ class _IssueDetailsScreenState extends ConsumerState<IssueDetailsScreen> {
   Widget _summaryStrip(IssueDetailData d) {
     final issue = d.issue;
     final statusColor = issue.status.detailColor;
-    final (urgencyColor, urgencyIcon, urgencyIconSize) = switch (issue.urgency) {
+    final (
+      urgencyColor,
+      urgencyIcon,
+      urgencyIconSize,
+    ) = switch (issue.urgency) {
       Urgency.high => (
-          const Color(0xFFB84A27),
-          Icons.keyboard_double_arrow_up_rounded,
-          18.0,
-        ),
-      Urgency.mid => (
-          const Color(0xFFB87A00),
-          Icons.drag_handle_rounded,
-          17.0,
-        ),
+        const Color(0xFFB84A27),
+        Icons.keyboard_double_arrow_up_rounded,
+        18.0,
+      ),
+      Urgency.mid => (const Color(0xFFB87A00), Icons.drag_handle_rounded, 17.0),
       Urgency.low => (
-          const Color(0xFF4F6B73),
-          Icons.keyboard_double_arrow_down_rounded,
-          18.0,
-        ),
+        const Color(0xFF4F6B73),
+        Icons.keyboard_double_arrow_down_rounded,
+        18.0,
+      ),
     };
 
     return Container(
@@ -1017,11 +1026,7 @@ class _IssueDetailsScreenState extends ConsumerState<IssueDetailsScreen> {
               value: Row(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Icon(
-                    urgencyIcon,
-                    size: urgencyIconSize,
-                    color: urgencyColor,
-                  ),
+                  Icon(urgencyIcon, size: urgencyIconSize, color: urgencyColor),
                   const SizedBox(width: 3),
                   Text(
                     issue.urgency.label,
@@ -1082,15 +1087,11 @@ class _IssueDetailsScreenState extends ConsumerState<IssueDetailsScreen> {
           ),
         ),
         const SizedBox(height: 6),
-        SizedBox(
-          height: 26,
-          child: Center(child: value),
-        ),
+        SizedBox(height: 26, child: Center(child: value)),
       ],
     );
   }
 
-  // Layout 2: every later status
   Widget _tabbedSheet(IssueDetailData d) {
     final issue = d.issue;
     final schedule = d.schedule;
@@ -1173,8 +1174,9 @@ class _IssueDetailsScreenState extends ConsumerState<IssueDetailsScreen> {
                             style: TextStyle(
                               fontFamily: 'Manrope',
                               fontSize: 14.5,
-                              fontWeight:
-                                  _tab == i ? FontWeight.w700 : FontWeight.w600,
+                              fontWeight: _tab == i
+                                  ? FontWeight.w700
+                                  : FontWeight.w600,
                               color: _tab == i
                                   ? Colors.white
                                   : DetailColors.secondary,
@@ -1197,22 +1199,22 @@ class _IssueDetailsScreenState extends ConsumerState<IssueDetailsScreen> {
     final goingRight = _tab >= _prevTab;
     final child = switch (_tab) {
       1 => KeyedSubtree(
-          key: const ValueKey(1),
-          child: PhotosTab(
-            photos: _resolvePhotos(d.photos),
-            onAddPhoto: _addPhoto,
-            onTakePhoto: () => _pickAndUploadPhoto(ImageSource.camera),
-            onUploadPhoto: () => _pickAndUploadPhoto(ImageSource.gallery),
-          ),
+        key: const ValueKey(1),
+        child: PhotosTab(
+          photos: _resolvePhotos(d.photos),
+          onAddPhoto: _addPhoto,
+          onTakePhoto: () => _pickAndUploadPhoto(ImageSource.camera),
+          onUploadPhoto: () => _pickAndUploadPhoto(ImageSource.gallery),
         ),
+      ),
       2 => KeyedSubtree(
-          key: const ValueKey(2),
-          child: NotesTab(notes: d.notes, onAdd: _addNote),
-        ),
+        key: const ValueKey(2),
+        child: NotesTab(notes: d.notes, onAdd: _addNote),
+      ),
       _ => KeyedSubtree(
-          key: const ValueKey(0),
-          child: StatusTrail(steps: buildTrail(d)),
-        ),
+        key: const ValueKey(0),
+        child: StatusTrail(steps: buildTrail(d)),
+      ),
     };
 
     return AnimatedSwitcher(
@@ -1221,10 +1223,7 @@ class _IssueDetailsScreenState extends ConsumerState<IssueDetailsScreen> {
       switchOutCurve: Curves.easeInCubic,
       layoutBuilder: (currentChild, previousChildren) => Stack(
         alignment: Alignment.topCenter,
-        children: [
-          ...previousChildren,
-          ?currentChild,
-        ],
+        children: [...previousChildren, ?currentChild],
       ),
       transitionBuilder: (child, animation) {
         final isIncoming = child.key == ValueKey(_tab);
@@ -1302,7 +1301,6 @@ class _IssueDetailsScreenState extends ConsumerState<IssueDetailsScreen> {
   }
 }
 
-/// Asks for an optional message when the tenant requests another time.
 class _MessageDialog extends StatefulWidget {
   const _MessageDialog();
 

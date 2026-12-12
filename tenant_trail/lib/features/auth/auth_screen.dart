@@ -188,84 +188,6 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
     }
   }
 
-  Future<void> _pickDemoUserLogin() async {
-    if (_isSubmitting) return;
-    if (!ref.read(appConfigProvider).isMock) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          content: Text('Demo accounts are available in Mock Mode only.'),
-        ),
-      );
-      return;
-    }
-
-    final selectedEmail = await showDialog<String>(
-      context: context,
-      builder: (dialogContext) => SimpleDialog(
-        backgroundColor: const Color(0xFFF1F7F2),
-        shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(24)),
-        title: const Text(
-          'Demo Login (Mock Mode)',
-          style: TextStyle(
-            fontFamily: 'Manrope',
-            fontWeight: FontWeight.w800,
-            fontSize: 18,
-            color: _darkGreen,
-          ),
-        ),
-        children: [
-          SimpleDialogOption(
-            onPressed: () =>
-                Navigator.pop(dialogContext, DemoAuthCredentials.landlordEmail),
-            child: const ListTile(
-              contentPadding: EdgeInsets.zero,
-              title: Text(
-                'Landlord — Sarah Jenkins',
-                style: TextStyle(
-                  fontFamily: 'Manrope',
-                  fontWeight: FontWeight.w700,
-                  color: _darkGreen,
-                ),
-              ),
-              subtitle: Text(
-                DemoAuthCredentials.landlordEmail,
-                style: TextStyle(fontFamily: 'Manrope', fontSize: 12),
-              ),
-            ),
-          ),
-          SimpleDialogOption(
-            onPressed: () =>
-                Navigator.pop(dialogContext, DemoAuthCredentials.tenantEmail),
-            child: const ListTile(
-              contentPadding: EdgeInsets.zero,
-              title: Text(
-                'Tenant — Mark Torres (Unit 4B)',
-                style: TextStyle(
-                  fontFamily: 'Manrope',
-                  fontWeight: FontWeight.w700,
-                  color: _darkGreen,
-                ),
-              ),
-              subtitle: Text(
-                DemoAuthCredentials.tenantEmail,
-                style: TextStyle(fontFamily: 'Manrope', fontSize: 12),
-              ),
-            ),
-          ),
-        ],
-      ),
-    );
-
-    if (selectedEmail == null || !mounted) return;
-
-    setState(() {
-      _emailController.text = selectedEmail;
-      _passwordController.text = DemoAuthCredentials.password;
-      _errorMessage = null;
-    });
-    await _continue();
-  }
-
   Future<void> _handleForgotPassword() async {
     final email = _emailController.text.trim();
     if (email.isEmpty || !_emailPattern.hasMatch(email)) {
@@ -471,26 +393,6 @@ class _AuthScreenState extends ConsumerState<AuthScreen> {
                     ),
             ),
           ),
-          if (!_isSignUp) ...[
-            const SizedBox(height: 6),
-            TextButton(
-              onPressed: _isSubmitting ? null : _pickDemoUserLogin,
-              style: TextButton.styleFrom(
-                padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
-                minimumSize: const Size(0, 28),
-                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-              ),
-              child: const Text(
-                'Use Demo Account',
-                style: TextStyle(
-                  fontFamily: 'Manrope',
-                  fontWeight: FontWeight.w700,
-                  fontSize: 12,
-                  color: _darkGreen,
-                ),
-              ),
-            ),
-          ],
           const SizedBox(height: 12),
           _buildOrDivider(),
           const SizedBox(height: 12),

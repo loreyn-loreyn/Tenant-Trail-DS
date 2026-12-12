@@ -5,7 +5,6 @@ import '../../../backend/models/issue_schedule.dart';
 import '../../../core/theme/issue_details_colors.dart';
 import '../utils/detail_format.dart';
 
-/// Tactile appointment ticket with a mini calendar date block.
 class ScheduleCard extends StatelessWidget {
   const ScheduleCard({
     super.key,
@@ -25,8 +24,18 @@ class ScheduleCard extends StatelessWidget {
   final bool busy;
 
   static const _months = [
-    'JAN', 'FEB', 'MAR', 'APR', 'MAY', 'JUN',
-    'JUL', 'AUG', 'SEP', 'OCT', 'NOV', 'DEC',
+    'JAN',
+    'FEB',
+    'MAR',
+    'APR',
+    'MAY',
+    'JUN',
+    'JUL',
+    'AUG',
+    'SEP',
+    'OCT',
+    'NOV',
+    'DEC',
   ];
 
   @override
@@ -67,7 +76,6 @@ class ScheduleCard extends StatelessWidget {
         children: [
           Row(
             children: [
-              // Two-tone mini calendar date block
               Container(
                 width: 54,
                 height: 60,

@@ -328,7 +328,8 @@ class SupabaseAuthRepository implements AuthRepository {
     if (error is GoogleSignInException) {
       final description = (error.description ?? '').trim();
       final lowerDesc = description.toLowerCase();
-      final isConfigOrAuthError = lowerDesc.contains('developer') ||
+      final isConfigOrAuthError =
+          lowerDesc.contains('developer') ||
           lowerDesc.contains('config') ||
           lowerDesc.contains('reauth') ||
           lowerDesc.contains('token') ||

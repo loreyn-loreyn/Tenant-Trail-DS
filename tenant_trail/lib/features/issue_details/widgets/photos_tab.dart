@@ -4,7 +4,6 @@ import 'package:material_ui/material_ui.dart';
 
 import '../../../core/theme/issue_details_colors.dart';
 
-/// Holds a network [url] (cloud mode), in-memory [bytes] (mock mode), or local [assetPath].
 class PhotoSource {
   const PhotoSource({this.url = '', this.bytes, this.assetPath = ''});
 
@@ -18,7 +17,6 @@ class PhotoSource {
       assetPath.isNotEmpty;
 }
 
-/// Renders a photo from [bytes], [assetPath], or network [url], with a clean fallback.
 class PhotoBox extends StatelessWidget {
   const PhotoBox(this.url, {super.key, this.bytes, this.assetPath = ''});
 
@@ -60,7 +58,6 @@ class PhotoBox extends StatelessWidget {
   }
 }
 
-/// Opens a full-screen zoomable photo viewer — especially helpful for elders.
 void openPhotoLightbox(BuildContext context, PhotoSource photo) {
   if (!photo.hasImage) return;
   showDialog<void>(
@@ -141,10 +138,7 @@ class PhotosTab extends StatelessWidget {
             const Text(
               'Attach a photo to document this repair.',
               textAlign: TextAlign.center,
-              style: TextStyle(
-                fontSize: 14.5,
-                color: DetailColors.secondary,
-              ),
+              style: TextStyle(fontSize: 14.5, color: DetailColors.secondary),
             ),
             const SizedBox(height: 20),
             Row(
@@ -255,8 +249,11 @@ class PhotosTab extends StatelessWidget {
             child: const Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
-                Icon(Icons.add_a_photo_outlined,
-                    size: 26, color: DetailColors.primary),
+                Icon(
+                  Icons.add_a_photo_outlined,
+                  size: 26,
+                  color: DetailColors.primary,
+                ),
                 SizedBox(height: 8),
                 Text(
                   'Add photo',

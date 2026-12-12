@@ -3,7 +3,6 @@ import 'package:material_ui/material_ui.dart';
 import '../../../backend/models/enums.dart';
 import '../../../core/theme/timeline_styles.dart';
 
-/// Clean editorial status indicator (dot + label, no pastel pill box).
 class StatusChip extends StatelessWidget {
   const StatusChip(this.status, {super.key});
   final IssueStatus status;

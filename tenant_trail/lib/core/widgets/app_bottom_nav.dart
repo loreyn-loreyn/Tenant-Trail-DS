@@ -1,7 +1,5 @@
 import 'package:material_ui/material_ui.dart';
 
-/// Full-width Curved-Notch Navigation Bar (Deep Forest `#163B26`) with a
-/// symmetrical Bézier cradle and elevated circular active icon bubble.
 class AppBottomNav extends StatefulWidget {
   const AppBottomNav({
     super.key,
@@ -10,11 +8,9 @@ class AppBottomNav extends StatefulWidget {
     this.onLogIssuePressed,
   });
 
-  /// 0 = Home, 1 = Timeline, 2 = Profile.
   final int currentIndex;
   final ValueChanged<int> onTabSelected;
 
-  /// Kept optional for backwards compatibility.
   final VoidCallback? onLogIssuePressed;
 
   static const Color _barColor = Color(0xFF163B26);
@@ -69,9 +65,10 @@ class _AppBottomNavState extends State<AppBottomNav>
 
   void _animateTo(double target) {
     final start = _posAnim.value;
-    _posAnim = Tween<double>(begin: start, end: target).animate(
-      CurvedAnimation(parent: _controller, curve: Curves.easeOutCubic),
-    );
+    _posAnim = Tween<double>(
+      begin: start,
+      end: target,
+    ).animate(CurvedAnimation(parent: _controller, curve: Curves.easeOutCubic));
     _controller
       ..reset()
       ..forward();
@@ -107,8 +104,9 @@ class _AppBottomNavState extends State<AppBottomNav>
                 final centerX = innerInset + slotWidth * (pos + 0.5);
                 final t = _controller.value;
                 final isAnimating = _controller.isAnimating;
-                final bubbleDip =
-                    isAnimating ? (1 - (2 * t - 1).abs()) * 10.0 : 0.0;
+                final bubbleDip = isAnimating
+                    ? (1 - (2 * t - 1).abs()) * 10.0
+                    : 0.0;
                 final bubbleIcon = (!isAnimating || t >= 0.5)
                     ? _items[widget.currentIndex].icon
                     : _items[_prevIndex].icon;
@@ -116,7 +114,6 @@ class _AppBottomNavState extends State<AppBottomNav>
                 return Stack(
                   clipBehavior: Clip.none,
                   children: [
-                    // Curved notched bar
                     Positioned(
                       left: 0,
                       right: 0,
@@ -129,7 +126,6 @@ class _AppBottomNavState extends State<AppBottomNav>
                         ),
                       ),
                     ),
-                    // Floating active circular bubble centered in the U-cradle
                     Positioned(
                       left: centerX - (bubbleSize / 2),
                       top: bubbleDip,
@@ -141,21 +137,17 @@ class _AppBottomNavState extends State<AppBottomNav>
                           shape: BoxShape.circle,
                           boxShadow: [
                             BoxShadow(
-                              color: AppBottomNav._barColor
-                                  .withValues(alpha: 0.25),
+                              color: AppBottomNav._barColor.withValues(
+                                alpha: 0.25,
+                              ),
                               blurRadius: 10,
                               offset: const Offset(0, 4),
                             ),
                           ],
                         ),
-                        child: Icon(
-                          bubbleIcon,
-                          color: Colors.white,
-                          size: 28,
-                        ),
+                        child: Icon(bubbleIcon, color: Colors.white, size: 28),
                       ),
                     ),
-                    // Tap targets & inactive icons (smoothly hidden near notch)
                     Positioned(
                       left: innerInset,
                       right: innerInset,
@@ -175,9 +167,11 @@ class _AppBottomNavState extends State<AppBottomNav>
                                     child: Opacity(
                                       opacity: i == widget.currentIndex
                                           ? 0.0
-                                          : ((pos - i).abs() - 0.35)
-                                                  .clamp(0.0, 1.0) *
-                                              0.85,
+                                          : ((pos - i).abs() - 0.35).clamp(
+                                                  0.0,
+                                                  1.0,
+                                                ) *
+                                                0.85,
                                       child: Icon(
                                         _items[i].inactiveIcon,
                                         color: Colors.white,
@@ -202,8 +196,6 @@ class _AppBottomNavState extends State<AppBottomNav>
   }
 }
 
-/// Compact circular compose FAB in Warm Terracotta (`#B84A27`) with a pencil
-/// icon — unobtrusive over cards and universally clear for creating an entry.
 class LogIssueFab extends StatelessWidget {
   const LogIssueFab({super.key, required this.onPressed});
 
@@ -228,11 +220,7 @@ class LogIssueFab extends StatelessWidget {
             child: const SizedBox(
               width: 62,
               height: 62,
-              child: Icon(
-                Icons.edit_outlined,
-                color: Colors.white,
-                size: 28,
-              ),
+              child: Icon(Icons.edit_outlined, color: Colors.white, size: 28),
             ),
           ),
         ),
@@ -266,7 +254,6 @@ class _CurvedNavPainter extends CustomPainter {
       ..moveTo(0, cornerRadius)
       ..quadraticBezierTo(0, 0, cornerRadius, 0)
       ..lineTo(notchStart, 0)
-      // Wide, clean U-shaped Bézier cradle around the floating bubble
       ..cubicTo(
         notchStart + notchHalfWidth * 0.45,
         0,

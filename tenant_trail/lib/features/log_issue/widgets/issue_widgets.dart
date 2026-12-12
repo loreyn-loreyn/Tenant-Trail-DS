@@ -96,7 +96,11 @@ class IssueNotice extends StatelessWidget {
           Expanded(
             child: Text(
               message,
-              style: TextStyle(color: issueText, fontSize: compact ? 14.5 : 15, height: 1.45),
+              style: TextStyle(
+                color: issueText,
+                fontSize: compact ? 14.5 : 15,
+                height: 1.45,
+              ),
             ),
           ),
           if (action case final trailing?) ...[

@@ -30,9 +30,7 @@ class TenantTrailApp extends StatelessWidget {
       title: 'Tenant Trail',
       theme: ThemeData(
         fontFamily: 'Manrope',
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: const Color(0xFF236138),
-        ),
+        colorScheme: ColorScheme.fromSeed(seedColor: const Color(0xFF236138)),
       ),
       home: const AuthGate(),
     );
@@ -121,11 +119,7 @@ class _StartupLoadingScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return const Scaffold(
       backgroundColor: Color(0xFFA9D7BE),
-      body: Center(
-        child: CircularProgressIndicator(
-          color: Color(0xFF236138),
-        ),
-      ),
+      body: Center(child: CircularProgressIndicator(color: Color(0xFF236138))),
     );
   }
 }

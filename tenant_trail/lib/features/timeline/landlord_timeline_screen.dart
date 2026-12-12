@@ -11,8 +11,6 @@ import 'models/timeline_role.dart';
 import 'state/timeline_controller.dart';
 import 'widgets/timeline_list.dart';
 
-/// Landlord's Timeline: issues across all of their units, with 1-tap status
-/// filter pills and search. Data comes from IssueRepository.listTimelineIssues.
 class LandlordTimelineScreen extends ConsumerStatefulWidget {
   const LandlordTimelineScreen({super.key, this.onIssueTap});
 
@@ -113,7 +111,9 @@ class _LandlordTimelineScreenState
                         color: TimelineColors.neutral,
                       ),
                       decoration: InputDecoration(
-                        hintText: _searchFocus.hasFocus ? null : 'Search issues',
+                        hintText: _searchFocus.hasFocus
+                            ? null
+                            : 'Search issues',
                         hintStyle: const TextStyle(
                           fontSize: 15.5,
                           color: TimelineColors.tertiary,
@@ -156,11 +156,11 @@ class _LandlordTimelineScreenState
                   borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
                 ),
                 child: ClipRRect(
-                  borderRadius:
-                      const BorderRadius.vertical(top: Radius.circular(28)),
+                  borderRadius: const BorderRadius.vertical(
+                    top: Radius.circular(28),
+                  ),
                   child: Column(
                     children: [
-                      // 1-tap horizontal status filter pills
                       SizedBox(
                         height: 62,
                         child: ListView.separated(

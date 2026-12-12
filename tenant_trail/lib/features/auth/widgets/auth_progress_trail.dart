@@ -3,10 +3,8 @@ import 'package:material_ui/material_ui.dart';
 class AuthProgressTrail extends StatelessWidget {
   final int currentStep;
 
-  const AuthProgressTrail({
-    super.key,
-    required this.currentStep,
-  }) : assert(currentStep >= 1 && currentStep <= 3);
+  const AuthProgressTrail({super.key, required this.currentStep})
+    : assert(currentStep >= 1 && currentStep <= 3);
 
   static const Color _green = Color(0xFF3D7A4F);
 
@@ -39,10 +37,7 @@ class AuthProgressTrail extends StatelessWidget {
         height: 16,
         decoration: BoxDecoration(
           shape: BoxShape.circle,
-          border: Border.all(
-            color: _green,
-            width: 1.5,
-          ),
+          border: Border.all(color: _green, width: 1.5),
           boxShadow: [
             BoxShadow(
               color: const Color(0xFF236138).withValues(alpha: 0.4),
@@ -62,10 +57,7 @@ class AuthProgressTrail extends StatelessWidget {
     return Container(
       width: size,
       height: size,
-      decoration: BoxDecoration(
-        shape: BoxShape.circle,
-        color: color,
-      ),
+      decoration: BoxDecoration(shape: BoxShape.circle, color: color),
     );
   }
 
