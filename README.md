@@ -23,9 +23,10 @@
 | | |
 |---|---|
 | **Course** | CS 412 – Fundamentals of Data Science (CS-4101) |
-| **Partner project** | [Tenant Trail](https://github.com/chapsuy/Tenant-Trail/tree/9cec75d512c8157de3f85738c91881614bb8871b) (Flutter and Supabase, `main` at `9cec75d5`) |
+| **Bundled partner app** | [Tenant Trail at `9cec75d5`](https://github.com/chapsuy/Tenant-Trail/tree/9cec75d512c8157de3f85738c91881614bb8871b) (Flutter and Supabase) |
+| **Newer partner revision** | [Tenant Trail at `2dc1ad7a`](https://github.com/chapsuy/Tenant-Trail/tree/2dc1ad7abe713a53b480abb2383ad2a8aac37062) |
 | **Notebook** | [`ds/Data Science Explorer.ipynb`](ds/Data%20Science%20Explorer.ipynb) |
-| **Video presentation** | [Presentation](presentation.mp4) |
+| **Video presentation** | [Presentation with notebook walkthrough](presentation.mp4) (9:26) |
 | **Data snapshot** | HPD problems received 1 Jan – 31 Dec 2025, retrieved 11 Dec 2026 |
 
 ---
@@ -68,12 +69,14 @@ HPD recorded **856,280 maintenance problem records** received in 2025. We pulled
 
 ## 2. Background: the Tenant Trail app
 
-Tenant Trail is a Flutter application for documenting maintenance issues in rental properties. Its role-based workflow gives tenants and landlords one shared repair record. It runs against an in-memory demo backend or a Supabase cloud backend. The bundled app matches the partner’s `main` branch at the pinned commit. See [Run the Tenant Trail app](#94-run-the-tenant-trail-app) for the demo setup.
+Tenant Trail is a Flutter application for documenting maintenance issues in rental properties. Its role-based workflow gives tenants and landlords one shared repair record. It runs against an in-memory demo backend or a Supabase cloud backend. The app bundled with this Data Science project matches partner commit `9cec75d5`. See [Run the Tenant Trail app](#94-run-the-tenant-trail-app) for the demo setup.
 
 1. A **landlord** uses the Add New Unit screen to register a rental unit and invites a tenant with a six-digit code.
 2. A **tenant or landlord** logs a maintenance report for a unit, chooses a category and an urgency, and can attach photos.
-3. The landlord proposes a repair visit and updates the status (Reported → Acknowledged → Scheduled → In Progress → Resolved, or Declined). The tenant follows the timeline and confirms or asks to reschedule.
-4. **Issue Details** keeps the status trail, schedule, notes and photo evidence together, and can export the record as a PDF.
+3. The landlord updates the status (Reported → Acknowledged → Scheduled → In Progress → Resolved, or Declined). After acknowledging a report, the landlord proposes a repair visit. The tenant follows the timeline and confirms or asks to reschedule.
+4. **Issue Details** keeps the status trail, schedule, notes and photo evidence together. A resolved record can be exported as a PDF.
+
+The newer partner revision prompts the landlord to select who covers the repair cost when acknowledging a report. The choices are landlord, tenant or both. [Repair-cost workflow](https://github.com/chapsuy/Tenant-Trail/blob/2dc1ad7abe713a53b480abb2383ad2a8aac37062/tenant_trail/lib/features/issue_details/issue_details_screen.dart)
 
 The app includes email sign-in and a Google sign-in flow. In cloud mode, password recovery uses the `tenanttrail://reset-password` deep link. Users can read the Terms of Service and Privacy Policy and pick a profile photo from their tenant or landlord profile. [Authentication](tenant_trail/lib/features/auth/auth_screen.dart) · [Password recovery](tenant_trail/lib/backend/repositories/auth_repository.dart) · [Tenant profile](tenant_trail/lib/features/profile/tenant/tenant_profile_screen.dart)
 
@@ -392,7 +395,9 @@ jupyter notebook "Data Science Explorer.ipynb"
 From the repository root, with Flutter installed, run:
 
 ```bash
-cd tenant_trail && flutter pub get && flutter run
+cd tenant_trail
+flutter pub get
+flutter run
 ```
 
 The default backend uses in-memory demo data. Sign in with `tenant@tenanttrail.demo` or `landlord@tenanttrail.demo`. Both accounts use `password123`. [Demo account definitions](tenant_trail/lib/backend/data/mock/mock_store.dart)
@@ -540,4 +545,4 @@ The **Tenant Trail team** developed the partner application ([chapsuy/Tenant-Tra
 4. Boxer, K. S., Hong, B., Kontokosta, C. E., & Neill, D. B. (2025). Estimating reporting bias in 311 complaint data. *The Annals of Applied Statistics, 19*(2), 1691–1713. https://cs.nyu.edu/~neill/papers/AOAS2003.pdf
 5. Tyler Technologies. *Socrata Open Data API: Queries*. https://dev.socrata.com/docs/queries/
 6. QuickChart. *Chart rendering documentation*. https://quickchart.io/documentation/
-7. Tenant Trail partner application. https://github.com/chapsuy/Tenant-Trail/tree/9cec75d512c8157de3f85738c91881614bb8871b
+7. Tenant Trail partner application, bundled revision. https://github.com/chapsuy/Tenant-Trail/tree/9cec75d512c8157de3f85738c91881614bb8871b
