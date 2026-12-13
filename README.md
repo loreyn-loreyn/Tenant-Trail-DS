@@ -25,7 +25,7 @@
 | **Course** | CS 412 – Fundamentals of Data Science (CS-4101) |
 | **Partner project** | [Tenant Trail](https://github.com/chapsuy/Tenant-Trail/tree/1c4e519848b0521c491a0d0e55459872d57e9188) (Flutter and Supabase, `main` at `1c4e5198`) |
 | **Notebook** | [`ds/Data Science Explorer.ipynb`](ds/Data%20Science%20Explorer.ipynb) |
-| **Video presentation** | [Presentation with notebook walkthrough](presentation.mp4) (9:26) |
+| **Video presentation** | [Presentation with notebook walkthrough](https://drive.google.com/file/d/1JDjiWx3WlF5YGGfhE5lIkZNicFAHU3HS/view?usp=sharing) (9:26) |
 | **Data snapshot** | HPD problems received 1 Jan – 31 Dec 2025, retrieved 11 Dec 2026 |
 
 ---
