@@ -68,12 +68,12 @@ HPD recorded **856,280 maintenance problem records** received in 2025. We pulled
 
 ## 2. Background: the Tenant Trail app
 
-Tenant Trail is a Flutter application for documenting maintenance issues in rental properties. Its role-based workflow gives tenants and landlords one shared repair record. It runs against an in-memory demo backend or a Supabase cloud backend. The app bundled with this Data Science project matches partner commit `1c4e5198`. See [Run the Tenant Trail app](#94-run-the-tenant-trail-app) for the demo setup.
+Tenant Trail is a Flutter application for documenting maintenance issues in rental properties. Its role-based workflow gives tenants and landlords one shared repair record. It runs against an in-memory demo backend or a Supabase cloud backend. The app bundled with this Data Science project uses partner commit `1c4e5198` and makes the repair-cost picker scrollable on shorter screens. See [Run the Tenant Trail app](#94-run-the-tenant-trail-app) for the demo setup.
 
 1. A **landlord** uses the Add New Unit screen to register a rental unit and invites a tenant with a six-digit code.
 2. A **tenant or landlord** logs a maintenance report for a unit, chooses a category and an urgency, and can attach photos.
 3. When acknowledging a report, the landlord selects who covers the repair cost (landlord, tenant or both) and then proposes a repair visit. The tenant follows the timeline and can confirm the proposed time or ask to reschedule.
-4. **Issue Details** keeps the status trail, schedule, notes and photo evidence together. A resolved record can be exported as a PDF.
+4. **Issue Details** keeps the status trail, schedule, notes and photo evidence together. PDF export is available only for resolved reports.
 
 The app includes email sign-in and a Google sign-in flow. In cloud mode, password recovery uses the `tenanttrail://reset-password` deep link. Users can read the Terms of Service and Privacy Policy and pick a profile photo from their tenant or landlord profile. [Authentication](tenant_trail/lib/features/auth/auth_screen.dart) · [Password recovery](tenant_trail/lib/backend/repositories/auth_repository.dart) · [Tenant profile](tenant_trail/lib/features/profile/tenant/tenant_profile_screen.dart)
 
