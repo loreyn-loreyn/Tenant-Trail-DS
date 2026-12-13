@@ -148,13 +148,16 @@ class PhotosTab extends StatelessWidget {
                   child: FilledButton.icon(
                     onPressed: onTakePhoto ?? onAddPhoto,
                     icon: const Icon(Icons.camera_alt_outlined, size: 19),
-                    label: const Text('Camera'),
+                    label: const FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text('Camera', maxLines: 1, softWrap: false),
+                    ),
                     style: FilledButton.styleFrom(
                       backgroundColor: DetailColors.primary,
                       foregroundColor: Colors.white,
                       elevation: 0,
                       padding: const EdgeInsets.symmetric(
-                        horizontal: 16,
+                        horizontal: 10,
                         vertical: 13,
                       ),
                       shape: RoundedRectangleBorder(
@@ -172,7 +175,10 @@ class PhotosTab extends StatelessWidget {
                   child: OutlinedButton.icon(
                     onPressed: onUploadPhoto ?? onAddPhoto,
                     icon: const Icon(Icons.upload_rounded, size: 19),
-                    label: const Text('Upload'),
+                    label: const FittedBox(
+                      fit: BoxFit.scaleDown,
+                      child: Text('Upload', maxLines: 1, softWrap: false),
+                    ),
                     style: OutlinedButton.styleFrom(
                       foregroundColor: DetailColors.primary,
                       backgroundColor: DetailColors.card,
@@ -181,7 +187,7 @@ class PhotosTab extends StatelessWidget {
                         width: 1.4,
                       ),
                       padding: const EdgeInsets.symmetric(
-                        horizontal: 16,
+                        horizontal: 10,
                         vertical: 13,
                       ),
                       shape: RoundedRectangleBorder(

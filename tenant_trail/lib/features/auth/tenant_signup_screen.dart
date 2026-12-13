@@ -236,13 +236,14 @@ class _TenantSignupScreenState extends ConsumerState<TenantSignupScreen> {
                       top: Radius.circular(32),
                     ),
                   ),
-                  child: SafeArea(
-                    top: false,
-                    child: Padding(
-                      padding: const EdgeInsets.fromLTRB(24, 28, 24, 28),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.stretch,
-                        children: [
+                  child: Column(
+                    children: [
+                      Expanded(
+                        child: SingleChildScrollView(
+                          padding: const EdgeInsets.fromLTRB(24, 28, 24, 20),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.stretch,
+                            children: [
                           const Text(
                             'Invitation code',
                             style: TextStyle(
@@ -424,14 +425,22 @@ class _TenantSignupScreenState extends ConsumerState<TenantSignupScreen> {
                               ),
                             ),
                           ),
-                          const Spacer(),
-                          const Center(
-                            child: AuthProgressTrail(currentStep: 3),
-                          ),
                         ],
                       ),
                     ),
                   ),
+                  if (MediaQuery.viewInsetsOf(context).bottom == 0)
+                    const SafeArea(
+                      top: false,
+                      child: Padding(
+                        padding: EdgeInsets.fromLTRB(24, 10, 24, 24),
+                        child: Center(
+                          child: AuthProgressTrail(currentStep: 3),
+                        ),
+                      ),
+                    ),
+                ],
+              ),
                 ),
               ),
             ],

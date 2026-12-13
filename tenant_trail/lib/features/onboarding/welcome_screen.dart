@@ -584,8 +584,8 @@ class _WelcomePage extends StatelessWidget {
         final taglineSize = compact ? 15.0 : 16.5;
 
         return Center(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 32),
+          child: SingleChildScrollView(
+            padding: const EdgeInsets.symmetric(horizontal: 32, vertical: 16),
             child: Column(
               mainAxisSize: MainAxisSize.min,
               children: [

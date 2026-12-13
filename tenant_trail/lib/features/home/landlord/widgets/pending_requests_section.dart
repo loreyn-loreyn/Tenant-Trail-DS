@@ -310,12 +310,16 @@ class _RequestCard extends StatelessWidget {
                       Row(
                         children: [
                           Expanded(
+                            flex: 2,
                             child: SizedBox(
-                              height: 42,
+                              height: 44,
                               child: OutlinedButton(
                                 onPressed: isProcessing ? null : onDecline,
                                 style: OutlinedButton.styleFrom(
                                   foregroundColor: _secondary,
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 12,
+                                  ),
                                   side: const BorderSide(color: _line),
                                   shape: RoundedRectangleBorder(
                                     borderRadius: BorderRadius.circular(12),
@@ -323,6 +327,8 @@ class _RequestCard extends StatelessWidget {
                                 ),
                                 child: const Text(
                                   'Decline',
+                                  maxLines: 1,
+                                  softWrap: false,
                                   style: TextStyle(
                                     fontFamily: 'Manrope',
                                     fontSize: 14,
@@ -334,14 +340,17 @@ class _RequestCard extends StatelessWidget {
                           ),
                           const SizedBox(width: 10),
                           Expanded(
-                            flex: 2,
+                            flex: 3,
                             child: SizedBox(
-                              height: 42,
+                              height: 44,
                               child: FilledButton(
                                 onPressed: isProcessing ? null : onApprove,
                                 style: FilledButton.styleFrom(
                                   backgroundColor: _forestDark,
                                   foregroundColor: Colors.white,
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 12,
+                                  ),
                                   elevation: 0,
                                   shape: RoundedRectangleBorder(
                                     borderRadius: BorderRadius.circular(12),
@@ -358,6 +367,8 @@ class _RequestCard extends StatelessWidget {
                                       )
                                     : const Text(
                                         'Approve',
+                                        maxLines: 1,
+                                        softWrap: false,
                                         style: TextStyle(
                                           fontFamily: 'Manrope',
                                           fontSize: 14,

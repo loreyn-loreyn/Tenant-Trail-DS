@@ -202,38 +202,40 @@ class _UnitCard extends StatelessWidget {
                         padding: EdgeInsets.symmetric(vertical: 12),
                         child: Divider(height: 1, color: _line),
                       ),
-                      Row(
+                      Column(
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
-                          Expanded(
-                            child: _ActionPill(
-                              icon: Icons.edit_outlined,
-                              label: 'Edit',
-                              onTap: onEdit,
-                              background: _paper,
-                              foreground: _ink,
-                            ),
-                          ),
-                          const SizedBox(width: 8),
-                          Expanded(
-                            child: _ActionPill(
-                              icon: Icons.person_remove_outlined,
-                              label: 'Remove',
-                              onTap: onRemove,
-                              background: _paper,
-                              foreground: const Color(0xFFC83E3B),
-                            ),
+                          Row(
+                            children: [
+                              Expanded(
+                                child: _ActionPill(
+                                  icon: Icons.edit_outlined,
+                                  label: 'Edit Unit',
+                                  onTap: onEdit,
+                                  background: _paper,
+                                  foreground: _ink,
+                                ),
+                              ),
+                              const SizedBox(width: 8),
+                              Expanded(
+                                child: _ActionPill(
+                                  icon: Icons.person_remove_outlined,
+                                  label: 'Remove',
+                                  onTap: onRemove,
+                                  background: _paper,
+                                  foreground: const Color(0xFFC83E3B),
+                                ),
+                              ),
+                            ],
                           ),
                           if (onResend != null) ...[
-                            const SizedBox(width: 8),
-                            Expanded(
-                              flex: 2,
-                              child: _ActionPill(
-                                icon: Icons.send_rounded,
-                                label: 'Resend Invite',
-                                onTap: onResend!,
-                                background: _forestDark,
-                                foreground: Colors.white,
-                              ),
+                            const SizedBox(height: 8),
+                            _ActionPill(
+                              icon: Icons.send_rounded,
+                              label: 'Resend Invite',
+                              onTap: onResend!,
+                              background: _forestDark,
+                              foreground: Colors.white,
                             ),
                           ],
                         ],

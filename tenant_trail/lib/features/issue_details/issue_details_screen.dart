@@ -165,10 +165,168 @@ class _IssueDetailsScreenState extends ConsumerState<IssueDetailsScreen> {
     }
   }
 
-  Future<void> _acknowledge() => _run(
-    () => _repo.changeStatus(widget.issueId, IssueStatus.acknowledged),
-    refreshHome: true,
-  );
+  Future<void> _acknowledge() async {
+    final responsible = await _pickResponsibility();
+    if (responsible == null) return;
+    final ok = await _run(
+      () async {
+        await _repo.changeStatus(widget.issueId, IssueStatus.acknowledged);
+        await _repo.addNote(
+          issueId: widget.issueId,
+          body: 'Responsibility confirmed: $responsible',
+        );
+      },
+      refreshHome: true,
+    );
+    if (ok && mounted) _toast('Responsibility confirmed: $responsible');
+  }
+
+  Future<String?> _pickResponsibility() {
+    String selected = 'Landlord';
+    const options = [
+      (label: 'Landlord', subtitle: 'Landlord covers the repair cost'),
+      (label: 'Tenant', subtitle: 'Tenant covers the repair cost'),
+      (label: 'Both', subtitle: 'Landlord and tenant share the cost'),
+    ];
+
+    return showModalBottomSheet<String>(
+      context: context,
+      backgroundColor: DetailColors.card,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
+      ),
+      builder: (ctx) => StatefulBuilder(
+        builder: (context, setSheetState) => SafeArea(
+          child: Padding(
+            padding: const EdgeInsets.fromLTRB(22, 14, 22, 22),
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              crossAxisAlignment: CrossAxisAlignment.stretch,
+              children: [
+                Center(
+                  child: Container(
+                    width: 40,
+                    height: 4,
+                    decoration: BoxDecoration(
+                      color: DetailColors.line,
+                      borderRadius: BorderRadius.circular(99),
+                    ),
+                  ),
+                ),
+                const SizedBox(height: 18),
+                const Text(
+                  'Confirm Responsibility',
+                  style: TextStyle(
+                    fontFamily: 'Manrope',
+                    fontSize: 20,
+                    fontWeight: FontWeight.w800,
+                    color: DetailColors.neutral,
+                  ),
+                ),
+                const SizedBox(height: 4),
+                const Text(
+                  'Select who is responsible for this repair cost.',
+                  style: TextStyle(
+                    fontFamily: 'Manrope',
+                    fontSize: 14,
+                    color: DetailColors.secondary,
+                  ),
+                ),
+                const SizedBox(height: 16),
+                for (final opt in options) ...[
+                  InkWell(
+                    onTap: () => setSheetState(() => selected = opt.label),
+                    borderRadius: BorderRadius.circular(16),
+                    child: AnimatedContainer(
+                      duration: const Duration(milliseconds: 160),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 16,
+                        vertical: 14,
+                      ),
+                      decoration: BoxDecoration(
+                        color: selected == opt.label
+                            ? DetailColors.primarySoft
+                            : DetailColors.background,
+                        borderRadius: BorderRadius.circular(16),
+                        border: Border.all(
+                          color: selected == opt.label
+                              ? DetailColors.primary
+                              : DetailColors.line,
+                          width: selected == opt.label ? 1.6 : 1.1,
+                        ),
+                      ),
+                      child: Row(
+                        children: [
+                          Icon(
+                            selected == opt.label
+                                ? Icons.radio_button_checked_rounded
+                                : Icons.radio_button_off_rounded,
+                            color: selected == opt.label
+                                ? DetailColors.primary
+                                : DetailColors.tertiary,
+                            size: 22,
+                          ),
+                          const SizedBox(width: 12),
+                          Expanded(
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  opt.label,
+                                  style: const TextStyle(
+                                    fontFamily: 'Manrope',
+                                    fontSize: 15.5,
+                                    fontWeight: FontWeight.w700,
+                                    color: DetailColors.neutral,
+                                  ),
+                                ),
+                                Text(
+                                  opt.subtitle,
+                                  style: const TextStyle(
+                                    fontFamily: 'Manrope',
+                                    fontSize: 13,
+                                    color: DetailColors.secondary,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                  const SizedBox(height: 10),
+                ],
+                const SizedBox(height: 6),
+                SizedBox(
+                  height: 52,
+                  child: FilledButton(
+                    onPressed: () => Navigator.pop(ctx, selected),
+                    style: FilledButton.styleFrom(
+                      backgroundColor: DetailColors.primaryDark,
+                      foregroundColor: Colors.white,
+                      elevation: 0,
+                      shape: RoundedRectangleBorder(
+                        borderRadius: BorderRadius.circular(16),
+                      ),
+                    ),
+                    child: const Text(
+                      'Confirm & Acknowledge',
+                      style: TextStyle(
+                        fontFamily: 'Manrope',
+                        fontSize: 15.5,
+                        fontWeight: FontWeight.w700,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
+      ),
+    );
+  }
 
   Future<void> _decline() async {
     final ok = await _confirm(
@@ -1087,7 +1245,15 @@ class _IssueDetailsScreenState extends ConsumerState<IssueDetailsScreen> {
           ),
         ),
         const SizedBox(height: 6),
-        SizedBox(height: 26, child: Center(child: value)),
+        SizedBox(
+          height: 26,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 4),
+            child: Center(
+              child: FittedBox(fit: BoxFit.scaleDown, child: value),
+            ),
+          ),
+        ),
       ],
     );
   }
@@ -1254,7 +1420,7 @@ class _IssueDetailsScreenState extends ConsumerState<IssueDetailsScreen> {
           children: [
             for (var i = 0; i < actions.length; i++)
               Expanded(
-                flex: actions[i].primary ? 2 : 1,
+                flex: actions[i].primary ? 3 : 2,
                 child: Padding(
                   padding: EdgeInsets.only(left: i == 0 ? 0 : 10),
                   child: _actionButton(actions[i]),
@@ -1279,10 +1445,14 @@ class _IssueDetailsScreenState extends ConsumerState<IssueDetailsScreen> {
           ? FilledButton.icon(
               onPressed: onPressed,
               icon: Icon(action.icon, size: 19),
-              label: Text(action.label),
+              label: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(action.label, maxLines: 1, softWrap: false),
+              ),
               style: FilledButton.styleFrom(
                 backgroundColor: _heroDark,
                 foregroundColor: Colors.white,
+                padding: const EdgeInsets.symmetric(horizontal: 14),
                 elevation: 0,
                 shape: shape,
                 textStyle: text,
@@ -1292,10 +1462,14 @@ class _IssueDetailsScreenState extends ConsumerState<IssueDetailsScreen> {
               onPressed: onPressed,
               style: TextButton.styleFrom(
                 foregroundColor: DetailColors.secondary,
+                padding: const EdgeInsets.symmetric(horizontal: 12),
                 shape: shape,
                 textStyle: text,
               ),
-              child: Text(action.label),
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                child: Text(action.label, maxLines: 1, softWrap: false),
+              ),
             ),
     );
   }
