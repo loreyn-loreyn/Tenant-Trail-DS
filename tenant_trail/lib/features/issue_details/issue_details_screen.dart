@@ -191,15 +191,13 @@ class _IssueDetailsScreenState extends ConsumerState<IssueDetailsScreen> {
 
     return showModalBottomSheet<String>(
       context: context,
-      isScrollControlled: true,
-      useSafeArea: true,
       backgroundColor: DetailColors.card,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(28)),
       ),
       builder: (ctx) => StatefulBuilder(
         builder: (context, setSheetState) => SafeArea(
-          child: SingleChildScrollView(
+          child: Padding(
             padding: const EdgeInsets.fromLTRB(22, 14, 22, 22),
             child: Column(
               mainAxisSize: MainAxisSize.min,

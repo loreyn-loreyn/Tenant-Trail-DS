@@ -68,7 +68,7 @@ HPD recorded **856,280 maintenance problem records** received in 2025. We pulled
 
 ## 2. Background: the Tenant Trail app
 
-Tenant Trail is a Flutter application for documenting maintenance issues in rental properties. Its role-based workflow gives tenants and landlords one shared repair record. It runs against an in-memory demo backend or a Supabase cloud backend. The app bundled with this Data Science project uses partner commit `1c4e5198` and makes the repair-cost picker scrollable on shorter screens. See [Run the Tenant Trail app](#94-run-the-tenant-trail-app) for the demo setup.
+Tenant Trail is a Flutter application for documenting maintenance issues in rental properties. Its role-based workflow gives tenants and landlords one shared repair record. It runs against an in-memory demo backend or a Supabase cloud backend. The app bundled with this Data Science project matches partner commit `1c4e5198`. See [Run the Tenant Trail app](#94-run-the-tenant-trail-app) for the demo setup.
 
 1. A **landlord** uses the Add New Unit screen to register a rental unit and invites a tenant with a six-digit code.
 2. A **tenant or landlord** logs a maintenance report for a unit, chooses a category and an urgency, and can attach photos.
